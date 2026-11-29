@@ -5,11 +5,11 @@ import { WorkCard } from "@/components/WorkCard";
 export function Cases() {
   return (
     <section id="cases" className="mt-section scroll-mt-8">
-      <h2 className="sr-only">Вибрані роботи</h2>
-      <div className="grid gap-6 lg:grid-cols-3">
+      <h2 className="font-display text-heading text-ink">Вибрані роботи</h2>
+      <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <WorkCard
           title="JobMatch"
-          description="Концепт мобільного застосунку для швидкого пошуку підробітку й спеціалістів поруч."
+          description="Концепт мобільного застосунку для швидкого пошуку підробітку й спеціалістів поруч. Моя частина: головна, фільтри, відгук на оголошення, юзерфлоу, аналіз конкурентів."
           imageSrc={cover}
           imageAlt="Обкладинка роботи JobMatch"
           href="#cases"
