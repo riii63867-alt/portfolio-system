@@ -6,6 +6,12 @@
       "runtimeExecutable": "C:/Progra~1/nodejs/npm.cmd",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "storybook",
+      "runtimeExecutable": "C:/Progra~1/nodejs/npm.cmd",
+      "runtimeArgs": ["run", "storybook", "--", "--ci"],
+      "port": 6006
     }
   ]
 }
