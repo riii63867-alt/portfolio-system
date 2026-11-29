@@ -77,6 +77,7 @@
 ## Посилання
 
 - План сайту: [plan.md](plan.md)
+- Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - Репозиторій: https://github.com/riii63867-alt/portfolio-system
 - Живий сайт: https://portfolio-system-phi.vercel.app
 - Storybook локально: http://localhost:6006
