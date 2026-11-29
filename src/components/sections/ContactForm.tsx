@@ -19,6 +19,12 @@ const fields: ContactField[] = ["name", "email", "message"];
 
 const fieldId = (field: ContactField) => `contact-${field}`;
 
+// Not `randomUUID`: it is missing on plain http, e.g. a phone on the local network.
+const createKey = () =>
+  Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+
 /** Форма контактів: зведення помилок, поля, стани надсилання, успіху й збою. */
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(
@@ -26,15 +32,25 @@ export function ContactForm() {
     initialState,
   );
   const summaryRef = useRef<HTMLDivElement>(null);
+  const keyRef = useRef<HTMLInputElement>(null);
+  // A ref changes at once; `pending` and `disabled` only after the next render.
+  const sendingRef = useRef(false);
   const invalid = fields.filter((field) => state.errors[field]);
 
-  // Every answer is a new object, so the focus returns after each failed try.
+  // Every answer is a new object, so this runs after each try.
   useEffect(() => {
+    sendingRef.current = false;
     if (state.status === "invalid") summaryRef.current?.focus();
   }, [state]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    if (pending) event.preventDefault();
+    if (sendingRef.current) {
+      event.preventDefault();
+      return;
+    }
+    sendingRef.current = true;
+    // A new key for each try. React reads the form data after this handler.
+    if (keyRef.current) keyRef.current.value = createKey();
   }
 
   return (
@@ -118,7 +134,9 @@ export function ContactForm() {
               error={state.errors.message}
             />
 
-            {/* Honeypot: off screen, out of the Tab order and the accessibility tree. */}
+            <input ref={keyRef} type="hidden" name="idempotency_key" />
+
+            {/* Honeypot:off screen, out of the Tab order and the accessibility tree. */}
             <div aria-hidden="true" className="sr-only">
               <label htmlFor="contact-extra">Не заповнюйте це поле</label>
               <input

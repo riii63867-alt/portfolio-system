@@ -53,7 +53,12 @@ function redact(text: string) {
     .replace(/[^\s@<>()'"]+@[^\s@<>()'"]+/g, "[адреса]");
 }
 
-async function deliver(values: ContactValues) {
+// The form makes 32 hex characters; anything else is ignored.
+const KEY_FORMAT = /^[0-9a-f]{32}$/;
+const RETRIES = 5;
+const RETRY_DELAY_MS = 1000;
+
+async function deliver(values: ContactValues, key: string) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_EMAIL;
   if (!apiKey) throw new Error("Не задано RESEND_API_KEY");
@@ -64,13 +69,29 @@ async function deliver(values: ContactValues) {
   const email = values.email.trim();
 
   const resend = new Resend(apiKey);
-  const { error } = await resend.emails.send({
+  const letter = {
     from: "Портфоліо <onboarding@resend.dev>",
     to,
     replyTo: email,
     subject: `Заявка з сайту від ${name}`,
     text: `Ім'я: ${name}\nПошта: ${email}\n\nПовідомлення:\n${values.message.trim()}`,
-  });
+  };
+  // With the same key Resend sends one letter and repeats its first answer.
+  const options = KEY_FORMAT.test(key)
+    ? { idempotencyKey: `contact-form/${key}` }
+    : undefined;
+
+  let { error } = await resend.emails.send(letter, options);
+
+  // A repeat that arrives while the first request is still running: wait for it.
+  for (
+    let attempt = 0;
+    attempt < RETRIES && error?.name === "concurrent_idempotent_requests";
+    attempt += 1
+  ) {
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+    ({ error } = await resend.emails.send(letter, options));
+  }
 
   if (error) throw new Error(`${error.name}: ${error.message}`);
 }
@@ -101,7 +122,7 @@ export async function sendContact(
   }
 
   try {
-    await deliver(values);
+    await deliver(values, read(formData, "idempotency_key"));
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     console.error(`Заявка з форми не надіслалась. ${redact(reason)}`);
