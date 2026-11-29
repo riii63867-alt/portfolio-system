@@ -11,6 +11,9 @@ export function Hero() {
         Проєктую інтерфейси вебу й мобільних застосунків: від аналізу
         конкурентів і шляху користувача до макета.
       </p>
+      <p className="max-w-text font-sans text-body text-ink">
+        Шукаю першу роботу junior або стажування. Відкритий до фрілансу.
+      </p>
       <HeroActions />
     </section>
   );

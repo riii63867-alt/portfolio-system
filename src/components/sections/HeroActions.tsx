@@ -10,7 +10,7 @@ function jumpTo(hash: string) {
 /** Дві кнопки героя: перша веде до контактів, друга до робіт. */
 export function HeroActions() {
   return (
-    <div className="flex flex-wrap gap-4">
+    <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
       <Button onClick={() => jumpTo("#contacts")}>Написати мені</Button>
       <Button variant="secondary" onClick={() => jumpTo("#cases")}>
         Дивитися роботи
