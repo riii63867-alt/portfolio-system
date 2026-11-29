@@ -1,11 +1,13 @@
 "use server";
 
+import { Resend } from "resend";
+
 export type ContactField = "name" | "email" | "message";
 
 export type ContactValues = Record<ContactField, string>;
 
 export type ContactState = {
-  /** `failed` поки не повертається: з'явиться разом із надсиланням листа. */
+  /** `failed`: поля правильні, але лист не надіслався. */
   status: "idle" | "invalid" | "success" | "failed";
   errors: Partial<ContactValues>;
   /** Введене як є: React скидає некеровані поля після action, тому повертаємо назад. */
@@ -44,7 +46,36 @@ function validate(values: ContactValues) {
   return errors;
 }
 
-/** Перевіряє форму контактів. Листа поки не надсилає. */
+// Errors from Resend may quote the key or an address; keep both out of the logs.
+function redact(text: string) {
+  return text
+    .replace(/re_[A-Za-z0-9_]+/g, "[ключ]")
+    .replace(/[^\s@<>()'"]+@[^\s@<>()'"]+/g, "[адреса]");
+}
+
+async function deliver(values: ContactValues) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.CONTACT_EMAIL;
+  if (!apiKey) throw new Error("Не задано RESEND_API_KEY");
+  if (!to) throw new Error("Не задано CONTACT_EMAIL");
+
+  // The name goes into the subject, so it has to stay on one line.
+  const name = values.name.trim().replace(/\s+/g, " ");
+  const email = values.email.trim();
+
+  const resend = new Resend(apiKey);
+  const { error } = await resend.emails.send({
+    from: "Портфоліо <onboarding@resend.dev>",
+    to,
+    replyTo: email,
+    subject: `Заявка з сайту від ${name}`,
+    text: `Ім'я: ${name}\nПошта: ${email}\n\nПовідомлення:\n${values.message.trim()}`,
+  });
+
+  if (error) throw new Error(`${error.name}: ${error.message}`);
+}
+
+/** Перевіряє форму контактів і надсилає заявку листом через Resend. */
 export async function sendContact(
   _previous: ContactState,
   formData: FormData,
@@ -67,6 +98,14 @@ export async function sendContact(
 
   if (Object.keys(errors).length > 0) {
     return { status: "invalid", errors, values };
+  }
+
+  try {
+    await deliver(values);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    console.error(`Заявка з форми не надіслалась. ${redact(reason)}`);
+    return { status: "failed", errors: {}, values };
   }
 
   return success;
