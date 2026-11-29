@@ -76,7 +76,7 @@ export function ContactForm() {
               <ul className="mt-3 flex flex-col gap-2 font-sans text-body">
                 {invalid.map((field) => (
                   <li key={field}>
-                    <TextLink href={`#${fieldId(field)}`}>
+                    <TextLink href={`#${fieldId(field)}`} standalone>
                       {state.errors[field]}
                     </TextLink>
                   </li>

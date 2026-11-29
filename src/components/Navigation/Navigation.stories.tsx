@@ -52,7 +52,7 @@ const meta = {
 
 Кольори: \`ink\`, \`accent\`, \`accent-alt\`, \`ink-muted\` (межа кнопки-бургера).
 Текст: \`text-label\` і \`text-button\` разом із \`font-sans\`.
-Радіус: \`rounded-control\`. Відступи: \`px-4\`, \`py-2\`, \`gap-2\`, \`gap-4\`.
+Радіус: \`rounded-control\`. Відступи: \`px-4\`, \`py-3\`, \`gap-2\`, \`gap-4\`.
 
 ### Коли використовувати
 

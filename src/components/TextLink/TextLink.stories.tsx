@@ -18,8 +18,11 @@ const meta = {
 | \`href\` | адреса посилання | немає (обов'язковий) |
 | \`children\` | текст посилання | немає (обов'язковий) |
 | \`external\` | \`true\` або \`false\` | \`false\` |
+| \`standalone\` | \`true\` або \`false\` | \`false\` |
 
 \`external\` відкриває посилання в новій вкладці й додає \`rel="noopener noreferrer"\`.
+
+\`standalone\` для окремого посилання (список контактів, футер, зведення помилок): зона натискання не нижча за 44 px. Посиланню всередині речення його не став.
 
 ### Стани
 
@@ -30,7 +33,7 @@ const meta = {
 ### Токени
 
 Кольори: \`accent\`, \`accent-alt\`. Радіус: \`rounded-control\`.
-Власних розмірів тексту й відступів немає.
+Власних розмірів тексту немає. Відступ лише зі \`standalone\`: \`py-3\`.
 
 ### Коли використовувати
 
@@ -48,7 +51,7 @@ import { TextLink } from "@/components/TextLink";
   Код проєкту є на{" "}
   <TextLink href="https://github.com" external>GitHub</TextLink>.
 </p>
-<TextLink href="#contacts">Перейти до контактів</TextLink>
+<TextLink href="#contacts" standalone>Перейти до контактів</TextLink>
 \`\`\`
 `,
       },
@@ -57,11 +60,13 @@ import { TextLink } from "@/components/TextLink";
   argTypes: {
     href: { control: false },
     external: { control: "boolean" },
+    standalone: { control: "boolean" },
     children: { control: "text" },
   },
   args: {
     href: "https://github.com",
     external: false,
+    standalone: false,
     children: "Мій GitHub",
   },
 } satisfies Meta<typeof TextLink>;

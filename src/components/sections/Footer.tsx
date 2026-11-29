@@ -9,7 +9,7 @@ export function Footer() {
     >
       <p className="text-ink">Roman Andrushchenko</p>
       <p className="text-ink-muted">2026</p>
-      <TextLink href="https://www.behance.net/romannikola85" external>
+      <TextLink href="https://www.behance.net/romannikola85" external standalone>
         Behance
       </TextLink>
     </footer>

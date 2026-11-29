@@ -14,7 +14,7 @@ export function Contacts() {
           Шукаю першу роботу junior або стажування. Відкритий до фрілансу.
         </p>
         <p className="font-sans text-body">
-          <TextLink href="https://www.behance.net/romannikola85" external>
+          <TextLink href="https://www.behance.net/romannikola85" external standalone>
             Behance
           </TextLink>
         </p>

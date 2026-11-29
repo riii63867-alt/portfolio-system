@@ -22,7 +22,7 @@ export type NavigationProps = {
 // Shared by every item: control radius, scale spacing, visible ring on focus.
 // The border is transparent by default so hover can show the ring without shifting layout.
 const itemBase =
-  "block rounded-control border border-transparent px-4 py-2 font-sans text-label " +
+  "block rounded-control border border-transparent px-4 py-3 font-sans text-label " +
   "transition-colors hover:border-accent-alt " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-alt";
 
@@ -66,7 +66,7 @@ export function Navigation({
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-control border border-ink-muted px-4 py-2 font-sans text-button text-ink transition-colors hover:border-accent-alt hover:text-accent-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-alt md:hidden"
+        className="inline-flex cursor-pointer items-center gap-2 rounded-control border border-ink-muted px-4 py-3 font-sans text-button text-ink transition-colors hover:border-accent-alt hover:text-accent-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-alt md:hidden"
       >
         <svg
           aria-hidden="true"

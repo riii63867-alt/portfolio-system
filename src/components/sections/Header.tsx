@@ -16,7 +16,7 @@ export function Header() {
     >
       <Link
         href="/"
-        className="rounded-control font-display text-lead font-bold text-ink transition-colors hover:text-accent-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-alt"
+        className="rounded-control md:py-3 font-display text-lead font-bold text-ink transition-colors hover:text-accent-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-alt"
       >
         Roman Andrushchenko
       </Link>
