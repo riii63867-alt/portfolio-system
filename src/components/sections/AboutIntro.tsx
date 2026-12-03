@@ -21,7 +21,7 @@ export function AboutIntro() {
       <div className="flex flex-col gap-6 lg:justify-center">
         <p className="font-sans text-body text-ink-muted">Roman Andrushchenko</p>
         <h1 className="font-display text-heading text-ink">
-          Проєктую мобільні та вебінтерфейси
+          Проєктую інтерфейси та запускаю сайти
         </h1>
         <p className="max-w-text font-sans text-body text-ink">
           Я UI/UX-дизайнер із Харкова. Мені подобається створювати щось цікаве,
