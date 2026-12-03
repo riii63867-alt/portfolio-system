@@ -98,6 +98,7 @@
 - План сайту: [plan.md](plan.md)
 - Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - Спільне для всіх сторінок (шапка, футер): [docs/layout.md](docs/layout.md)
+- Сторінка «Про мене»: [docs/about.md](docs/about.md)
 - Репозиторій: https://github.com/riii63867-alt/portfolio-system
 - Живий сайт: https://portfolio-system-phi.vercel.app
 - Storybook локально: http://localhost:6006

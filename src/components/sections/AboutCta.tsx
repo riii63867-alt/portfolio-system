@@ -1,0 +1,23 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/Button";
+
+/** «Про мене»: заклик написати. Button — це <button>, тому перехід через router. */
+export function AboutCta() {
+  const router = useRouter();
+
+  return (
+    <section
+      id="about-cta"
+      className="mt-section flex scroll-mt-8 flex-col items-start gap-6"
+    >
+      <h2 className="font-display text-heading text-ink">
+        Є задача для дизайнера? Напишіть мені
+      </h2>
+      <div className="flex w-full flex-col md:w-auto md:flex-row">
+        <Button onClick={() => router.push("/#contacts")}>Написати мені</Button>
+      </div>
+    </section>
+  );
+}
