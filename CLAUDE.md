@@ -59,7 +59,7 @@
 - Секція `#contacts`: форма в `src/components/sections/ContactForm.tsx`, серверна функція (Server Action) `sendContact` у `src/components/sections/contactAction.ts`.
 - Після перевірки полів і пастки для ботів лист надсилається через Resend (`resend.emails.send()`), простим текстом. Клієнт `Resend` створюється всередині серверної функції, не на рівні файлу.
 - Від повторної відправки два захисти: на клієнті `sendingRef` ігнорує друге натискання до відповіді сервера; на кожну спробу форма створює ключ ідемпотентності (приховане поле `idempotency_key`), який іде в Resend другим аргументом `send()`.
-- Ключ — у `RESEND_API_KEY`, адреса отримувача — в `CONTACT_EMAIL`. Обидві змінні задані в `.env.local` і на Vercel; у код, на сторінку й у логи їх не пишемо.
+- Ключ — у `RESEND_API_KEY`, адреса отримувача — в `CONTACT_EMAIL`. Обидві змінні задані в `.env.local` і на Vercel; у код, на сторінку й у логи їх не пишемо. Це про ключ і адресу отримувача форми. Публічну пошту для зв'язку (riii63867@gmail.com) за рішенням Романа зберігаємо в коді й показуємо лише на `/contact`; у футері, на головній і в тексті збою форми її немає.
 - Файли `.env*` не читаємо.
 - Відправник `onboarding@resend.dev` — тестовий: Resend доставляє такі листи лише на пошту власника акаунта Resend.
 - Будь-який збій: форма лишається із введеним, над нею повідомлення з таблиці текстів у `docs/homepage.md`, причина — в `console.error` на сервері без ключа й адрес.
@@ -99,6 +99,7 @@
 - Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
 - Спільне для всіх сторінок (шапка, футер): [docs/layout.md](docs/layout.md)
 - Сторінка «Про мене»: [docs/about.md](docs/about.md)
+- Сторінка «Контакти»: [docs/contact.md](docs/contact.md)
 - Репозиторій: https://github.com/riii63867-alt/portfolio-system
 - Живий сайт: https://portfolio-system-phi.vercel.app
 - Storybook локально: http://localhost:6006
