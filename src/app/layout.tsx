@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Roman Andrushchenko — UI/UX дизайнер",
   description:
-    "Проєктую інтерфейси вебу й мобільних застосунків: від аналізу конкурентів і шляху користувача до макета.",
+    "Проєктую вебсайти й мобільні застосунки у Figma, збираю й запускаю сайти з Claude Code.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
