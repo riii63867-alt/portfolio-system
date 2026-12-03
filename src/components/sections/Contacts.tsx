@@ -1,7 +1,7 @@
 import { TextLink } from "@/components/TextLink";
 import { ContactForm } from "./ContactForm";
 
-/** Контакти: заголовок із посиланням на Behance та форма. */
+/** Контакти: заголовок із посиланням на Behance, форма й посилання на /contact. */
 export function Contacts() {
   return (
     <section
@@ -19,7 +19,14 @@ export function Contacts() {
           </TextLink>
         </p>
       </div>
-      <ContactForm />
+      <div className="flex flex-col items-start gap-4">
+        <ContactForm />
+        <p className="font-sans text-body">
+          <TextLink href="/contact" standalone>
+            Інші способи зв’язку — на сторінці „Контакти“
+          </TextLink>
+        </p>
+      </div>
     </section>
   );
 }
