@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
 
 const navItems = [
-  { label: "Роботи", href: "#cases" },
-  { label: "Про мене", href: "#about" },
-  { label: "Контакти", href: "#contacts" },
+  { label: "Роботи", href: "/#cases" },
+  { label: "Про мене", href: "/#about" },
+  { label: "Контакти", href: "/#contacts" },
 ];
 
 /** Шапка: ім'я з посиланням на головну й навігація. */

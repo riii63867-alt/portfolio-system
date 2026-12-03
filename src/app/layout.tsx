@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Footer } from "@/components/sections/Footer";
+import { Header } from "@/components/sections/Header";
 import { fontDisplay, fontSans } from "./fonts";
 import "./globals.css";
 
@@ -15,7 +17,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fontDisplay.variable} ${fontSans.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink font-sans">
-        {children}
+        <div className="mx-auto w-full max-w-page px-4 md:px-8">
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   );

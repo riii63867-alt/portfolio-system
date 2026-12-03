@@ -69,6 +69,8 @@
 - Ширини курсу → префікси Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
 - Секції сторінки — у `src/components/sections/`, це не компоненти системи, історій у Storybook вони не потребують. Історія потрібна лише новим або зміненим компонентам системи.
 
+- Шапка і футер — лише в [src/app/layout.tsx](src/app/layout.tsx), сторінки їх не повторюють. Якорі в них пишемо з `/` (`/#cases`).
+
 ## Доступність
 
 - Контраст: звичайний текст не менший за 4.5:1; межа поля й кнопки без заливки та кільце фокуса не менші за 3:1 (межа: `ink-muted`, не `line`). Звіряти у WebAIM Contrast Checker.
@@ -95,6 +97,7 @@
 
 - План сайту: [plan.md](plan.md)
 - Опис головної сторінки: [docs/homepage.md](docs/homepage.md)
+- Спільне для всіх сторінок (шапка, футер): [docs/layout.md](docs/layout.md)
 - Репозиторій: https://github.com/riii63867-alt/portfolio-system
 - Живий сайт: https://portfolio-system-phi.vercel.app
 - Storybook локально: http://localhost:6006
