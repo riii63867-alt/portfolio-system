@@ -121,6 +121,7 @@ export function ContactForm() {
               type="email"
               label="Ваша пошта"
               autoComplete="email"
+              hint="Напишіть свою адресу, на неї я відповім"
               defaultValue={state.values.email}
               error={state.errors.email}
             />
