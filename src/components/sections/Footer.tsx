@@ -1,6 +1,6 @@
 import { TextLink } from "@/components/TextLink";
 
-/** Футер: ім'я, рік і посилання на Behance. */
+/** Футер: ім'я, рік і посилання на «Про мене», «Контакти» та Behance. */
 export function Footer() {
   return (
     <footer
@@ -9,9 +9,25 @@ export function Footer() {
     >
       <p className="text-ink">Roman Andrushchenko</p>
       <p className="text-ink-muted">2026</p>
-      <TextLink href="https://www.behance.net/romannikola85" external standalone>
-        Behance
-      </TextLink>
+      <nav aria-label="Посилання футера">
+        <ul className="flex flex-col items-start md:flex-row md:items-center md:gap-4">
+          <li>
+            <TextLink href="/about" standalone>
+              Про мене
+            </TextLink>
+          </li>
+          <li>
+            <TextLink href="/contact" standalone>
+              Контакти
+            </TextLink>
+          </li>
+          <li>
+            <TextLink href="https://www.behance.net/romannikola85" external standalone>
+              Behance
+            </TextLink>
+          </li>
+        </ul>
+      </nav>
     </footer>
   );
 }

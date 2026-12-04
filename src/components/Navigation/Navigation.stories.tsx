@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { userEvent, within } from "storybook/test";
 import { Navigation } from "./Navigation";
 
+const brand = { label: "Roman Andrushchenko", href: "/" };
+
 const items = [
-  { label: "Головна", href: "/" },
-  { label: "Роботи", href: "#cases" },
-  { label: "Про мене", href: "#about" },
-  { label: "Контакти", href: "#contacts" },
+  { label: "Роботи", href: "/#cases" },
+  { label: "Про мене", href: "/about" },
+  { label: "Контакти", href: "/contact" },
 ];
 
 const meta = {
@@ -13,50 +15,57 @@ const meta = {
   component: Navigation,
   tags: ["autodocs"],
   parameters: {
+    nextjs: { appDirectory: true, navigation: { pathname: "/" } },
     docs: {
       description: {
         component: `
-Навігація сайту: список посилань на розділи. На широкому екрані пункти стоять в один рядок. На вузькому вони ховаються, а відкриває їх кнопка-бургер. Щоб побачити вузьку версію, увімкни Viewport у тулбарі Storybook і вибери мобільний розмір.
+Навігація сайту: ім'я зліва і пункти меню. Від 1024 px пункти стоять в один рядок, кнопки меню немає. На 375 і 768 px справа кнопка «Меню», а пункти відкриваються поверх сторінки. Щоб побачити вузьку версію, увімкни Viewport у тулбарі Storybook (є й готові історії \`MenuClosed\` та \`MenuOpen\`).
+
+Компонент клієнтський (\`'use client'\` лише в його файлі): поточну сторінку він бере з \`usePathname\`. У Storybook її задає \`parameters.nextjs.navigation.pathname\`, а \`parameters.nextjs.appDirectory: true\` вмикає App Router.
 
 ### Параметри
 
 | Параметр | Значення | За замовчуванням |
 | --- | --- | --- |
+| \`brand\` | \`{ label, href }\`: ім'я зліва, посилання на головну | немає |
 | \`items\` | масив \`{ label, href }\`: текст і адреса пункту | немає |
-| \`currentHref\` | \`href\` активного пункту | немає (активного пункту нема) |
 | \`label\` | назва навігації для скрінрідера (\`aria-label\`) | «Головна навігація» |
 
-Пункти за планом сайту: Головна, Роботи, Про мене, Контакти. Де сторінки ще немає, \`href\` веде на якір (\`#cases\`, \`#about\`, \`#contacts\`).
+Адреси сайту: ім'я → \`/\`, «Роботи» → \`/#cases\`, «Про мене» → \`/about\`, «Контакти» → \`/contact\`. Усі переходи через \`Link\` з \`next/link\`.
 
 ### Стани пункту
 
 - **default**: текст \`ink\`, рамка прозора.
 - **hover**: текст і рамка-кільце \`accent-alt\`.
 - **focus** (клавіша Tab): текст \`accent-alt\` і контур \`accent-alt\`, його не прибирають.
-- **active**: текст \`accent\` і \`aria-current="page"\`. Позначає сторінку, на якій користувач зараз.
+- **active**: текст \`accent\` і \`aria-current="page"\`. Пункт, адреса якого збігається з поточною сторінкою (за \`usePathname\`). На \`/\` активне ім'я. Адреси з якорем (\`/#cases\`) ведуть усередину сторінки, тому активними не стають.
 
 Контраст \`accent-alt\` на фоні \`canvas\` не менший за 3:1.
 
-### Вузький екран
+### Кнопка меню (до 1024 px)
 
-- Пункти сховані, видно кнопку «Меню» (бургер) з \`aria-expanded\` і \`aria-controls\`, що вказує на список.
-- Клік по кнопці відкриває й закриває список.
-- Клавіша Escape закриває меню, фокус повертається на кнопку.
-- Вибір пункту теж закриває меню й повертає фокус на кнопку.
+Патерн disclosure (W3C APG), без \`role="menu"\` і \`role="menuitem"\`.
+
+- Кнопка \`<button>\` з назвою «Меню», \`aria-expanded\` \`false\` або \`true\`, \`aria-controls\` з id списку. Іконка (бургер або хрестик) змінюється разом з \`aria-expanded\`.
+- Закрите меню сховане повністю (\`display: none\`, клас \`hidden\`), список лишається в коді.
+- Enter і пробіл відкривають і закривають меню. Tab і Shift+Tab ходять по пунктах.
+- Escape закриває меню й повертає фокус на кнопку.
+- Меню закривається, коли змінюється адреса, і після натискання будь-якого пункту, зокрема поточної сторінки.
+- Поле натискання кнопки й кожного пункту не менше 44×44 px, іконка не збільшується.
 
 ### Семантика
 
-Елемент \`<nav>\` з \`aria-label\`, усередині список \`<ul>\` з пунктами \`<li>\` і посиланнями \`<a>\`.
+Елемент \`<nav>\` з \`aria-label\`, усередині ім'я-посилання, кнопка й список \`<ul>\` з пунктами \`<li>\` і посиланнями.
 
 ### Токени
 
-Кольори: \`ink\`, \`accent\`, \`accent-alt\`, \`ink-muted\` (межа кнопки-бургера).
-Текст: \`text-label\` і \`text-button\` разом із \`font-sans\`.
-Радіус: \`rounded-control\`. Відступи: \`px-4\`, \`py-3\`, \`gap-2\`, \`gap-4\`.
+Кольори: \`ink\`, \`accent\`, \`accent-alt\`, \`ink-muted\` (межа кнопки й меню), \`canvas\` (фон меню).
+Текст: \`text-label\` і \`text-button\` разом із \`font-sans\`, \`text-lead\` разом із \`font-display\` для імені.
+Радіус: \`rounded-control\`. Відступи: \`px-4\`, \`py-3\`, \`p-2\`, \`gap-2\`, \`gap-4\`.
 
 ### Коли використовувати
 
-- Одна головна навігація в шапці кожної сторінки; активним став пункт поточної сторінки.
+- Одна головна навігація в шапці, у \`src/app/layout.tsx\` через \`Header\`.
 - Для дій (відправити, відкрити форму) бери \`Button\`, а не пункт меню.
 - Пунктів має бути небагато (до п'яти): інакше вузьке меню стане довгим.
 
@@ -66,13 +75,12 @@ const meta = {
 import { Navigation } from "@/components/Navigation";
 
 <Navigation
+  brand={{ label: "Roman Andrushchenko", href: "/" }}
   items={[
-    { label: "Головна", href: "/" },
-    { label: "Роботи", href: "#cases" },
-    { label: "Про мене", href: "#about" },
-    { label: "Контакти", href: "#contacts" },
+    { label: "Роботи", href: "/#cases" },
+    { label: "Про мене", href: "/about" },
+    { label: "Контакти", href: "/contact" },
   ]}
-  currentHref="/"
 />
 \`\`\`
 `,
@@ -80,16 +88,13 @@ import { Navigation } from "@/components/Navigation";
     },
   },
   argTypes: {
+    brand: { control: "object" },
     items: { control: "object" },
-    currentHref: {
-      control: "select",
-      options: items.map((item) => item.href),
-    },
     label: { control: "text" },
   },
   args: {
+    brand,
     items,
-    currentHref: "/",
     label: "Головна навігація",
   },
 } satisfies Meta<typeof Navigation>;
@@ -97,4 +102,32 @@ import { Navigation } from "@/components/Navigation";
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const narrow = { viewport: { value: "mobile1", isRotated: false } };
+
+/** Головна: активне ім'я. Змінюй ширину через Viewport. */
 export const Playground: Story = {};
+
+/** Активний пункт на `/about`. */
+export const ActiveAbout: Story = {
+  parameters: { nextjs: { appDirectory: true, navigation: { pathname: "/about" } } },
+};
+
+/** Активний пункт на `/contact`. */
+export const ActiveContact: Story = {
+  parameters: { nextjs: { appDirectory: true, navigation: { pathname: "/contact" } } },
+};
+
+/** Вузький екран, меню закрите: aria-expanded="false", список схований. */
+export const MenuClosed: Story = {
+  globals: narrow,
+  parameters: { nextjs: { appDirectory: true, navigation: { pathname: "/about" } } },
+};
+
+/** Вузький екран, меню відкрите поверх сторінки: aria-expanded="true". */
+export const MenuOpen: Story = {
+  globals: narrow,
+  parameters: { nextjs: { appDirectory: true, navigation: { pathname: "/about" } } },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Меню" }));
+  },
+};
