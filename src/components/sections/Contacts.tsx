@@ -19,7 +19,7 @@ export function Contacts() {
           </TextLink>
         </p>
       </div>
-      <div className="flex flex-col items-start gap-4">
+      <div className="flex flex-col gap-4">
         <ContactForm />
         <p className="font-sans text-body">
           <TextLink href="/contact" standalone>

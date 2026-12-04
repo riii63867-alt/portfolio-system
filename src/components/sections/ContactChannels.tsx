@@ -47,7 +47,7 @@ export function ContactChannels() {
               {EMAIL}
             </TextLink>
           </p>
-          <Button variant="secondary" onClick={copyEmail}>
+          <Button variant="secondary" className="mx-2 lg:mx-0" onClick={copyEmail}>
             {state === "copied" ? "Скопійовано" : "Скопіювати пошту"}
           </Button>
         </div>

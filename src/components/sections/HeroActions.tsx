@@ -11,8 +11,14 @@ function jumpTo(hash: string) {
 export function HeroActions() {
   return (
     <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
-      <Button onClick={() => jumpTo("#contacts")}>Написати мені</Button>
-      <Button variant="secondary" onClick={() => jumpTo("#cases")}>
+      <Button className="mx-2 md:mx-0" onClick={() => jumpTo("#contacts")}>
+        Написати мені
+      </Button>
+      <Button
+        variant="secondary"
+        className="mx-2 md:mx-0"
+        onClick={() => jumpTo("#cases")}
+      >
         Дивитися роботи
       </Button>
     </div>

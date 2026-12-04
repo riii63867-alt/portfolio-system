@@ -151,7 +151,7 @@ export function ContactForm() {
             <div className="flex flex-col gap-3">
               {/* Button has no native `disabled` prop, so the fieldset sets it while sending. */}
               <fieldset disabled={pending} className="flex flex-col md:items-start">
-                <Button type="submit">
+                <Button type="submit" className="mx-2 md:mx-0">
                   {pending ? "Надсилаю…" : "Надіслати повідомлення"}
                 </Button>
               </fieldset>

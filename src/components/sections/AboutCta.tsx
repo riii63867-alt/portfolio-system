@@ -16,7 +16,7 @@ export function AboutCta() {
         Є задача для дизайнера? Напишіть мені
       </h2>
       <div className="flex w-full flex-col md:w-auto md:flex-row">
-        <Button onClick={() => router.push("/contact")}>Написати мені</Button>
+        <Button className="mx-2 md:mx-0" onClick={() => router.push("/contact")}>Написати мені</Button>
       </div>
     </section>
   );
