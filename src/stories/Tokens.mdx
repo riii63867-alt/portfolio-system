@@ -92,6 +92,21 @@
   </div>
 </div>
 
+## Світіння
+
+Токен `glow` (клас `shadow-glow`): рівне сяйво навколо елемента, без зсуву. Колір і прозорість задає клас кольору тіні з токенів, наприклад `shadow-glow shadow-accent/50`. Поєднується з `ring-*`. Зараз використовується лише на кнопках hero під час наведення й фокусу.
+
+<div className="sb-unstyled flex gap-8 bg-canvas p-8 text-ink">
+  <div className="flex flex-col gap-3">
+    <div className="size-8 border border-accent bg-surface shadow-glow shadow-accent/50" />
+    <span className="font-sans text-caption">shadow-glow shadow-accent/50</span>
+  </div>
+  <div className="flex flex-col gap-3">
+    <div className="size-8 border border-accent-alt bg-surface shadow-glow shadow-accent-alt/50" />
+    <span className="font-sans text-caption">shadow-glow shadow-accent-alt/50</span>
+  </div>
+</div>
+
 ## Пропорції
 
 <div className="sb-unstyled flex flex-col gap-2 bg-canvas p-6 text-ink">

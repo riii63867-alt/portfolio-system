@@ -1,9 +1,11 @@
 import { HeroActions } from "./HeroActions";
+import { HeroCircuit } from "./HeroCircuit";
 
 /** Перший екран. */
 export function Hero() {
   return (
-    <section id="hero" className="flex flex-col gap-6 pt-8">
+    <section id="hero" className="relative isolate flex flex-col gap-6 pt-8">
+      <HeroCircuit />
       <h1 className="font-display text-heading text-ink">
         Roman Andrushchenko, UI/UX дизайнер
       </h1>

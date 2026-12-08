@@ -52,6 +52,10 @@
   --radius-control: 0px; /* buttons and fields */
   --radius-card: 0px; /* cards */
 
+  /* Glow: an even halo around an element, no offset. Colour it with a
+     shadow colour class, for example shadow-glow shadow-accent/50. */
+  --shadow-glow: 0 0 16px var(--color-accent);
+
   /* Image aspect ratios. Default ratios are kept. */
   --aspect-cover: 13 / 7; /* work cover and hero image */
 
