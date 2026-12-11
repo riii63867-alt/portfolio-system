@@ -1,6 +1,6 @@
 # Спільне для всіх сторінок
 
-Шапка і футер лежать у `src/app/layout.tsx` разом зі спільною обгорткою: `<div className="mx-auto w-full max-w-page px-4 md:px-8">`, усередині `Header`, `<main>{children}</main>`, `Footer`. Сторінки віддають лише вміст `<main>` і шапку та футер не повторюють. Фон і колір тексту задає `<body>` (`bg-canvas text-ink font-sans`).
+Шапка і футер лежать у `src/app/(site)/layout.tsx` разом зі спільною обгорткою: `<div className="mx-auto w-full max-w-page px-4 md:px-8">`, усередині `Header`, `<main>{children}</main>`, `Footer`. Сторінки віддають лише вміст `<main>` і шапку та футер не повторюють. Фон і колір тексту задає `<body>` (`bg-canvas text-ink font-sans`).
 
 Секції лежать у `src/components/sections/`, історій у Storybook не потребують. Токени, ширини курсу й правило «лише токени» — у `CLAUDE.md`.
 

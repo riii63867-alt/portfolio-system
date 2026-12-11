@@ -8,7 +8,7 @@
 
 - Next.js (App Router), React, TypeScript, Tailwind CSS v4, Storybook.
 - Код у `src/`, псевдонім імпорту `@/*`. Node.js 20 або новіший.
-- Сторінки: `src/app`. Компоненти: `src/components`. Картинки компонентів: `src/assets` (імпортуються в код).
+- Сторінки сайту: `src/app/(site)`, адмінка: `src/app/(admin)`. Компоненти: `src/components`. Картинки компонентів: `src/assets` (імпортуються в код).
 - Налаштування Storybook: `.storybook`. Сторінка токенів: `src/stories/Tokens.mdx`.
 
 | Що | Команда | Адреса |
@@ -53,7 +53,7 @@
 - `Field` (`src/components/Field`): поле форми з міткою над ним, `type` `text`/`email` або `multiline`, `hint`, `error`. Стани: default, hover (межа `accent-alt`), focus, заповнене, помилка (`danger`, `aria-invalid`); `required` не ставить, на `<form>` потрібен `noValidate`.
 - `TextLink` (`src/components/TextLink`): текстове посилання (`href`, `children`, `external` для нової вкладки, `standalone` для окремого посилання не в реченні: зона натискання від 44 px). Стани: default (`accent`, підкреслення), hover (`accent-alt`), focus (контур `accent-alt`).
 
-Головна сторінка (`src/app/page.tsx`) складається з секцій і збирається лише з цих компонентів і токенів. Кнопки героя в `src/components/sections/HeroActions.tsx` (клієнтський файл для переходу по якорях). Адреси меню: `/#cases`, `/about`, `/contact`. Де кейсу ще немає, посилання ведуть на якір `#cases`.
+Головна сторінка (`src/app/(site)/page.tsx`) складається з секцій і збирається лише з цих компонентів і токенів. Кнопки героя в `src/components/sections/HeroActions.tsx` (клієнтський файл для переходу по якорях). Адреси меню: `/#cases`, `/about`, `/contact`. Де кейсу ще немає, посилання ведуть на якір `#cases`.
 
 ## Форма заявки
 
@@ -65,12 +65,20 @@
 - Відправник `onboarding@resend.dev` — тестовий: Resend доставляє такі листи лише на пошту власника акаунта Resend.
 - Будь-який збій: форма лишається із введеним, над нею повідомлення з таблиці текстів у `docs/homepage.md`, причина — в `console.error` на сервері без ключа й адрес.
 
+## CMS (Keystatic)
+
+- Конфіг: `keystatic.config.ts` у корені. Локальний режим (`storage: { kind: "local" }`): адмінка пише файли прямо в проєкт; GitHub ще не підключений.
+- Адмінка: http://localhost:3000/keystatic, англійською. API: `src/app/api/keystatic/[...params]/route.ts`.
+- Кейси (колекція `work`): `src/content/work/<slug>/index.mdoc` (окрема тека на кейс). Поля, їхні підписи й підказки — в конфігу. На сторінках сайту кейси ще не виводяться.
+- Картинки кейсів (обкладинка, картинка для шерингу, картинки в тексті): `public/images/work/<slug>/`. Теку зі slug Keystatic додає сам, у шляхах конфігу її не пишемо.
+- Кореневих layout два, через route groups: `src/app/(site)/layout.tsx` (сайт) і `src/app/(admin)/layout.tsx` (адмінка, без стилів, шапки й футера сайту). Спільного `src/app/layout.tsx` немає, тому 404 невідомих адрес — `src/app/global-not-found.tsx` (прапорець `experimental.globalNotFound`).
+
 ## Правила
 
 - Ширини курсу → префікси Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
 - Секції сторінки — у `src/components/sections/`, це не компоненти системи, історій у Storybook вони не потребують. Історія потрібна лише новим або зміненим компонентам системи.
 
-- Шапка і футер — лише в [src/app/layout.tsx](src/app/layout.tsx), сторінки їх не повторюють. Якорі в них пишемо з `/` (`/#cases`). Футер має посилання на `/about`, `/contact` і Behance (зона кожного від 44 px заввишки, не менше 24).
+- Шапка і футер — лише в [src/app/(site)/layout.tsx](<src/app/(site)/layout.tsx>), сторінки їх не повторюють. Якорі в них пишемо з `/` (`/#cases`). Футер має посилання на `/about`, `/contact` і Behance (зона кожного від 44 px заввишки, не менше 24).
 
 ## Доступність
 

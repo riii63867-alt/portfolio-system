@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
-import { fontDisplay, fontSans } from "./fonts";
-import "./globals.css";
+import { fontDisplay, fontSans } from "../fonts";
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: "Roman Andrushchenko — UI/UX дизайнер",
