@@ -5,6 +5,8 @@ import { fontDisplay, fontSans } from "../fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
+  // Основа для повних адрес Open Graph картинок.
+  metadataBase: new URL("https://portfolio-system-phi.vercel.app"),
   title: "Roman Andrushchenko — UI/UX дизайнер",
   description:
     "Проєктую вебсайти й мобільні застосунки у Figma, збираю й запускаю сайти з Claude Code.",

@@ -5,7 +5,7 @@ import { Navigation } from "./Navigation";
 const brand = { label: "Roman Andrushchenko", href: "/" };
 
 const items = [
-  { label: "Роботи", href: "/#cases" },
+  { label: "Роботи", href: "/work" },
   { label: "Про мене", href: "/about" },
   { label: "Контакти", href: "/contact" },
 ];
@@ -31,7 +31,7 @@ const meta = {
 | \`items\` | масив \`{ label, href }\`: текст і адреса пункту | немає |
 | \`label\` | назва навігації для скрінрідера (\`aria-label\`) | «Головна навігація» |
 
-Адреси сайту: ім'я → \`/\`, «Роботи» → \`/#cases\`, «Про мене» → \`/about\`, «Контакти» → \`/contact\`. Усі переходи через \`Link\` з \`next/link\`.
+Адреси сайту: ім'я → \`/\`, «Роботи» → \`/work\`, «Про мене» → \`/about\`, «Контакти» → \`/contact\`. Усі переходи через \`Link\` з \`next/link\`.
 
 ### Стани пункту
 
@@ -77,7 +77,7 @@ import { Navigation } from "@/components/Navigation";
 <Navigation
   brand={{ label: "Roman Andrushchenko", href: "/" }}
   items={[
-    { label: "Роботи", href: "/#cases" },
+    { label: "Роботи", href: "/work" },
     { label: "Про мене", href: "/about" },
     { label: "Контакти", href: "/contact" },
   ]}

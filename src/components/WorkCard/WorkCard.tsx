@@ -17,6 +17,12 @@ export type WorkCardProps = {
   disabled?: boolean;
   /** Пояснення, чому картка вимкнена. Видиме й читається скрінрідером через `aria-describedby`. */
   disabledReason?: string;
+  /** Рік роботи. Показується під описом. */
+  year?: number;
+  /** Теги: платформа чи галузь. Показуються під описом. */
+  tags?: string[];
+  /** Рівень заголовка назви: 3 усередині секції з `<h2>`, 2 одразу під `<h1>`. */
+  headingLevel?: 2 | 3;
 };
 
 // Whole card is one link: square corners from the card radius token, spacing from the scale.
@@ -39,7 +45,12 @@ export function WorkCard({
   href,
   disabled = false,
   disabledReason,
+  year,
+  tags = [],
+  headingLevel = 3,
 }: WorkCardProps) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const hasMeta = year !== undefined || tags.length > 0;
   const reasonId = useId();
   const hasReason = disabled && Boolean(disabledReason);
 
@@ -68,14 +79,29 @@ export function WorkCard({
             className={`object-cover${disabled ? " grayscale" : ""}`}
           />
         </span>
-        <h3
+        <Heading
           className={`font-display text-lead transition-colors ${
             disabled ? "text-ink-muted" : "text-ink group-hover:text-accent-alt"
           }`}
         >
           {title}
-        </h3>
+        </Heading>
         <p className="font-sans text-body text-ink-muted">{description}</p>
+        {hasMeta ? (
+          <span className="mt-auto flex flex-wrap items-center gap-2 font-sans text-caption">
+            {tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-control border border-ink-muted px-3 py-2 text-accent-alt"
+              >
+                {tag}
+              </span>
+            ))}
+            {year !== undefined ? (
+              <span className="ml-auto text-ink-muted">{year}</span>
+            ) : null}
+          </span>
+        ) : null}
       </a>
       {hasReason ? (
         <p id={reasonId} className="font-sans text-caption text-ink-muted">

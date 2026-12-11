@@ -3,7 +3,7 @@ import { Navigation } from "@/components/Navigation";
 const brand = { label: "Roman Andrushchenko", href: "/" };
 
 const navItems = [
-  { label: "Роботи", href: "/#cases" },
+  { label: "Роботи", href: "/work" },
   { label: "Про мене", href: "/about" },
   { label: "Контакти", href: "/contact" },
 ];

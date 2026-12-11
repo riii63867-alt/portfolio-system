@@ -18,7 +18,7 @@ const meta = {
       },
       description: {
         component: `
-Картка роботи в списку портфоліо: обкладинка, назва й короткий опис. Уся картка є одним посиланням (\`<a>\`), назва виводиться заголовком \`<h3>\`.
+Картка роботи в списку портфоліо: обкладинка, назва, короткий опис і, за потреби, теги та рік. Уся картка є одним посиланням (\`<a>\`), назва виводиться заголовком \`<h3>\` або \`<h2>\`.
 
 ### Параметри
 
@@ -31,6 +31,9 @@ const meta = {
 | \`href\` | адреса кейсу | немає |
 | \`disabled\` | \`true\` або \`false\` | \`false\` |
 | \`disabledReason\` | пояснення, чому картка вимкнена | немає |
+| \`tags\` | масив тегів під описом | немає |
+| \`year\` | рік роботи, справа під описом | немає |
+| \`headingLevel\` | \`2\` (одразу під \`<h1>\`) або \`3\` | \`3\` |
 
 Обкладинка завжди має пропорцію \`aspect-cover\`, картинка обрізається по краях. Картка займає всю висоту клітинки сітки (\`h-full\`), тож у ряду картки однакової висоти, а вміст вирівняний зверху.
 
@@ -43,9 +46,9 @@ const meta = {
 
 ### Токени
 
-Кольори: \`line\`, \`surface\`, \`ink\`, \`ink-muted\`, \`accent-alt\`.
+Кольори: \`line\`, \`surface\`, \`ink\`, \`ink-muted\` (також межа тегів), \`accent-alt\` (також текст тегів).
 Текст: \`text-lead\` разом із \`font-display\` для назви, \`text-body\` і \`text-caption\` разом із \`font-sans\`.
-Радіус: \`rounded-card\`. Пропорція: \`aspect-cover\`. Відступи: \`p-4\`, \`gap-4\`, \`gap-2\`.
+Радіуси: \`rounded-card\`, \`rounded-control\` (теги). Пропорція: \`aspect-cover\`. Відступи: \`p-4\`, \`gap-4\`, \`gap-2\`, \`px-3\`, \`py-2\`.
 
 ### Коли використовувати
 
@@ -65,7 +68,9 @@ import cover from "@/assets/cover.jpg";
   description="Короткий опис."
   imageSrc={cover}
   imageAlt="Екран застосунку"
-  href="/works/case"
+  href="/work/case"
+  tags={["Mobile app", "HR"]}
+  year={2026}
 />
 \`\`\`
 `,
@@ -80,6 +85,9 @@ import cover from "@/assets/cover.jpg";
     href: { control: "text" },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
+    tags: { control: "object" },
+    year: { control: "number" },
+    headingLevel: { control: "inline-radio", options: [2, 3] },
   },
   args: {
     title: "Мобільний банк для студентів",
@@ -89,6 +97,9 @@ import cover from "@/assets/cover.jpg";
     imageAlt: "Екрани мобільного застосунку",
     href: "/works/student-bank",
     disabled: false,
+    tags: ["Mobile app", "Fintech"],
+    year: 2026,
+    headingLevel: 3,
     disabledReason: "Кейс ще в роботі й з'явиться пізніше",
   },
   decorators: [

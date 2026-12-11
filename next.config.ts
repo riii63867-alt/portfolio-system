@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
+  // Case pages read content files; keep them in the server bundle so that
+  // an unknown or draft address can be answered with 404 at runtime.
+  outputFileTracingIncludes: {
+    "/work/[slug]": ["./src/content/work/**/*"],
+  },
   // Built Storybook lives in public/storybook; serve its index at /storybook and /storybook/.
   // The trailing slash must stay: Storybook's index.html uses relative paths.
   skipTrailingSlashRedirect: true,
