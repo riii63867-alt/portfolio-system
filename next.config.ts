@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Адмінка Keystatic відкривається і з 127.0.0.1 (потрібно для GitHub App).
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
   // Two root layouts (site and admin) leave no shared one for 404.

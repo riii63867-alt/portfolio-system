@@ -67,7 +67,8 @@
 
 ## CMS (Keystatic)
 
-- Конфіг: `keystatic.config.ts` у корені. Локальний режим (`storage: { kind: "local" }`): адмінка пише файли прямо в проєкт; GitHub ще не підключений.
+- Конфіг: `keystatic.config.ts` у корені. У продакшені (`NODE_ENV=production`) — GitHub-режим для `riii63867-alt/portfolio-system`, збереження йдуть одразу в `main`, без гілок. У розробці за замовчуванням локальний режим (адмінка пише файли прямо в проєкт). Щоб локально увімкнути GitHub-режим (потрібно один раз, щоб створити GitHub App з екрана налаштування Keystatic): `NEXT_PUBLIC_KEYSTATIC_GITHUB=1` при запуску `npm run dev`, адмінку відкривати на http://127.0.0.1:3000/keystatic (`allowedDevOrigins` у `next.config.ts`).
+- Змінні для GitHub-режиму (значення не показуємо): `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`; їх треба додати і в `.env.local`, і на Vercel. Обробник API створюється на першому запиті (`src/app/api/keystatic/[...params]/route.ts`), тому збірка проходить і без них.
 - Адмінка: http://localhost:3000/keystatic, англійською. API: `src/app/api/keystatic/[...params]/route.ts`.
 - Кейси (колекція `work`): `src/content/work/<slug>/index.mdoc` (окрема тека на кейс). Поля, їхні підписи й підказки — в конфігу. Виводяться на `/work` і `/work/<slug>` (див. нижче).
 - Картинки кейсів (обкладинка, картинка для шерингу, картинки в тексті): `public/images/work/<slug>/`. Теку зі slug Keystatic додає сам, у шляхах конфігу її не пишемо.

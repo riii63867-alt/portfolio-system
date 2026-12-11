@@ -6,9 +6,21 @@ const workImages = {
   publicPath: "/images/work/",
 };
 
+// GitHub-режим: у продакшені (збірка Vercel) і локально при
+// NEXT_PUBLIC_KEYSTATIC_GITHUB=1 (потрібно один раз, щоб створити GitHub App).
+// Локальний режим: за замовчуванням у розробці, адмінка пише файли в проєкт.
+const useGithub =
+  process.env.NODE_ENV === "production" ||
+  process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 export default config({
-  // Локальний режим: адмінка пише файли прямо в проєкт.
-  storage: { kind: "local" },
+  // Без branchPrefix: збереження йдуть у поточну гілку (main), без нових гілок.
+  storage: useGithub
+    ? {
+        kind: "github",
+        repo: { owner: "riii63867-alt", name: "portfolio-system" },
+      }
+    : { kind: "local" },
   locale: "en-US",
   collections: {
     work: collection({
