@@ -7,13 +7,14 @@ function jumpTo(hash: string) {
   window.location.hash = hash;
 }
 
-// Hero-only hover and keyboard focus. `!` wins over the Button variant's own hover colors.
+// Hover and keyboard focus of the hero buttons; the primary pair is also used by the
+// contact form's submit button. `!` wins over the Button variant's own hover colors.
 // The 1px border plus ring-2 (a box-shadow) gives a 3px edge without changing the button size;
 // the shape is a skew transform, so the ring follows the parallelogram.
 // `transition` (not transition-colors) also animates the ring's box-shadow.
-const motion = "transition! duration-200 motion-reduce:transition-none!";
+export const motion = "transition! duration-200 motion-reduce:transition-none!";
 // shadow-glow adds a soft halo; Tailwind stacks it with the ring.
-const primaryHover =
+export const primaryHover =
   "hover:bg-accent-alt! hover:border-accent! hover:text-canvas! hover:ring-2 hover:ring-accent " +
   "hover:shadow-glow hover:shadow-accent/50 " +
   "focus-visible:bg-accent-alt! focus-visible:border-accent! focus-visible:text-canvas! " +
