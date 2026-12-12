@@ -116,7 +116,7 @@ export function Navigation({
           so it would also hide the list from 1024, where it is always shown in a row. */}
       <ul
         id={listId}
-        className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full z-10 mt-2 border border-ink-muted bg-canvas p-2 lg:static lg:mt-0 lg:flex lg:gap-4 lg:border-0 lg:bg-transparent lg:p-0`}
+        className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full z-10 mt-2 max-lg:chamfer-panel max-lg:p-3 lg:static lg:mt-0 lg:flex lg:gap-4`}
       >
         {items.map((item) => {
           const current = isCurrent(item.href);

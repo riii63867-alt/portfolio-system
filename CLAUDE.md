@@ -30,6 +30,7 @@
 - Розміри тексту (з висотою рядка, трекінгом і жирністю): `text-caption`, `text-body`, `text-label`, `text-button`, `text-lead`, `text-heading`. `lead` і `heading` ставимо разом із `font-display`. Логотип: `font-display text-lead font-bold`.
 - Радіуси: `rounded-control`, `rounded-card`. Обидва `0px`.
 - Світіння: `shadow-glow` (0 0 16px, без зсуву), колір і прозорість — класом кольору тіні з токенів: `shadow-glow shadow-accent/50`. Поєднується з `ring-*`. Зараз на кнопках hero й кнопці надсилання форми (hover і focus-visible).
+- Зрізані кути: клас `chamfer-panel` (`@utility` у `globals.css`): правий верхній і лівий нижній кути під кутом скосу кнопок, кант `accent`. Зараз лише на панелі мобільного меню.
 - Пропорції: `aspect-cover` (13 / 7). Стандартні пропорції Tailwind лишаються.
 - Ширина тексту: `max-w-text`, для абзаців, щоб рядок не був задовгим. `max-w-prose` не використовуємо: він не з токенів.
 - Розкладка, лише для сторінок, не для компонентів: `max-w-page` (1280px) і `--spacing-section` (120px, класи на кшталт `mt-section`).

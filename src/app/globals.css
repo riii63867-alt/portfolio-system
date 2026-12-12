@@ -69,3 +69,41 @@
   --container-page: 1280px; /* content width of a page */
   --spacing-section: 120px; /* gap between large page sections */
 }
+
+/*
+  Panel with the top right and bottom left corners cut off, outlined in accent.
+  The cut edges lean by the same 12deg as the buttons (-skew-x-12) over one
+  button height. clip-path would cut a border off, so the outline is the
+  ::before layer showing around the smaller ::after layer. The content itself
+  is not clipped, so focus rings stay whole. The element must be positioned
+  and form a stacking context (here: absolute with z-10).
+*/
+@utility chamfer-panel {
+  --chamfer-height: calc(var(--spacing) * 12);
+  --chamfer-width: calc(var(--chamfer-height) * tan(12deg));
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--chamfer-width)) 0,
+      100% var(--chamfer-height),
+      100% 100%,
+      var(--chamfer-width) 100%,
+      0 calc(100% - var(--chamfer-height))
+    );
+  }
+
+  &::before {
+    inset: 0;
+    background-color: var(--color-accent);
+  }
+
+  &::after {
+    inset: calc(var(--spacing) / 4); /* outline width, as the button border */
+    background-color: var(--color-canvas);
+  }
+}
