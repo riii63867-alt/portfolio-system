@@ -11,7 +11,7 @@ export function Contacts() {
       <div className="flex flex-col items-start gap-4">
         <h2 className="font-display text-heading text-ink">Напишіть мені</h2>
         <p className="max-w-text font-sans text-body text-ink">
-          Шукаю першу роботу junior або стажування. Відкритий до фрілансу.
+          Відкритий до junior-позицій і стажування в UI/UX. Беруся за фріланс-проєкти.
         </p>
         <p className="font-sans text-body">
           <TextLink href="https://www.behance.net/romannikola85" external standalone>

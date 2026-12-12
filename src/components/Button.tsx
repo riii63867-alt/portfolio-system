@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import type { ButtonHTMLAttributes, MouseEvent } from "react";
+import type { ButtonHTMLAttributes, MouseEvent, Ref } from "react";
 
 export type ButtonProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
@@ -13,6 +13,8 @@ export type ButtonProps = Omit<
   disabled?: boolean;
   /** Пояснення, чому кнопка вимкнена. Читається скрінрідером через `aria-describedby`. */
   disabledReason?: string;
+  /** Посилання на елемент `<button>`, наприклад щоб повернути на нього фокус. */
+  ref?: Ref<HTMLButtonElement>;
 };
 
 // Shared: slanted shape, control radius, button text size, visible focus ring.

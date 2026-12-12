@@ -44,7 +44,7 @@ const meta = {
 
 ### Кнопка меню (до 1024 px)
 
-Патерн disclosure (W3C APG), без \`role="menu"\` і \`role="menuitem"\`.
+Це \`Button\` з \`variant="secondary"\` (скошена форма, жовтий кант, стани як у кнопки). Патерн disclosure (W3C APG), без \`role="menu"\` і \`role="menuitem"\`.
 
 - Кнопка \`<button>\` з назвою «Меню», \`aria-expanded\` \`false\` або \`true\`, \`aria-controls\` з id списку. Іконка (бургер або хрестик) змінюється разом з \`aria-expanded\`.
 - Закрите меню сховане повністю (\`display: none\`, клас \`hidden\`), список лишається в коді.
@@ -59,7 +59,7 @@ const meta = {
 
 ### Токени
 
-Кольори: \`ink\`, \`accent\`, \`accent-alt\`, \`ink-muted\` (межа кнопки й меню), \`canvas\` (фон меню).
+Кольори: \`ink\`, \`accent\`, \`accent-alt\`, \`ink-muted\` (межа меню), \`canvas\` (фон меню). Кольори й форму кнопки дає \`Button\`.
 Текст: \`text-label\` і \`text-button\` разом із \`font-sans\`, \`text-lead\` разом із \`font-display\` для імені.
 Радіус: \`rounded-control\`. Відступи: \`px-4\`, \`py-3\`, \`p-2\`, \`gap-2\`, \`gap-4\`.
 

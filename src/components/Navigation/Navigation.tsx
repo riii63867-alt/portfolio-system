@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
+import { Button } from "../Button";
 
 export type NavigationItem = {
   /** Текст пункту меню. */
@@ -83,31 +84,33 @@ export function Navigation({
       >
         {brand.label}
       </Link>
-      <button
+      <Button
+        variant="secondary"
         ref={buttonRef}
-        type="button"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpenedOn(open ? null : pathname)}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-control border border-ink-muted px-4 py-3 font-sans text-button text-ink transition-colors hover:border-accent-alt hover:text-accent-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-alt lg:hidden"
+        className="lg:hidden"
       >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          className="size-4"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="square"
-        >
-          {open ? (
-            <path d="M5 5L19 19M19 5L5 19" />
-          ) : (
-            <path d="M3 6H21M3 12H21M3 18H21" />
-          )}
-        </svg>
-        Меню
-      </button>
+        <span className="flex items-center gap-2">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="size-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="square"
+          >
+            {open ? (
+              <path d="M5 5L19 19M19 5L5 19" />
+            ) : (
+              <path d="M3 6H21M3 12H21M3 18H21" />
+            )}
+          </svg>
+          Меню
+        </span>
+      </Button>
       {/* Closed menu is fully hidden (display: none) but stays in the markup.
           The `hidden` attribute is not used: Tailwind makes it !important,
           so it would also hide the list from 1024, where it is always shown in a row. */}

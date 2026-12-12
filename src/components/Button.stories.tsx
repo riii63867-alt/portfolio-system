@@ -24,6 +24,7 @@ const meta = {
 | \`children\` | текст кнопки | немає |
 | \`disabled\` | \`true\` або \`false\` | \`false\` |
 | \`disabledReason\` | пояснення, чому кнопка вимкнена | немає |
+| \`ref\` | посилання на елемент \`<button>\`, наприклад щоб повернути фокус | немає |
 | \`type\` | \`button\`, \`submit\`, \`reset\` | \`button\` |
 
 Решта атрибутів \`<button>\` (\`onClick\`, \`aria-label\` тощо) передаються як є.
