@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
+import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { fontDisplay, fontSans } from "../fonts";
 import "../globals.css";
 
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink font-sans">
         <div className="mx-auto w-full max-w-page px-4 md:px-8">
+          <PreviewBanner />
           <Header />
           <main>{children}</main>
           <Footer />

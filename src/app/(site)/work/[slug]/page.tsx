@@ -6,14 +6,20 @@ import { TextLink } from "@/components/TextLink";
 import { WorkCard } from "@/components/WorkCard";
 import { CaseBody } from "@/components/sections/CaseBody";
 import { pageMetadata } from "@/lib/seo";
-import { getWork, getWorkBody, getWorks } from "@/lib/work";
+import {
+  getPublishedWorks,
+  getWork,
+  getWorkBody,
+  getWorks,
+} from "@/lib/work";
 
 // Невідома адреса чи чернетка чекає на готову сторінку й одразу отримує 404,
 // а не порожню оболонку з кодом 200.
 export const ensureStatic = "navigation";
 
 export async function generateStaticParams() {
-  const works = await getWorks();
+  // Під час збірки запиту немає, тож лише опубліковані.
+  const works = await getPublishedWorks();
   // Cache Components вимагає хоча б один параметр. Заглушка віддає 404.
   if (works.length === 0) return [{ slug: "__empty__" }];
   return works.map(({ slug }) => ({ slug }));
@@ -51,6 +57,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             alt={work.coverAlt}
             fill
             preload
+            unoptimized={work.cover.startsWith("/preview/")}
             sizes="100vw"
             className="object-cover"
           />

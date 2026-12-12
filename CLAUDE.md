@@ -74,10 +74,16 @@
 - Картинки кейсів (обкладинка, картинка для шерингу, картинки в тексті): `public/images/work/<slug>/`. Теку зі slug Keystatic додає сам, у шляхах конфігу її не пишемо.
 - Кореневих layout два, через route groups: `src/app/(site)/layout.tsx` (сайт) і `src/app/(admin)/layout.tsx` (адмінка, без стилів, шапки й футера сайту). Спільного `src/app/layout.tsx` немає, тому 404 невідомих адрес — `src/app/global-not-found.tsx` (прапорець `experimental.globalNotFound`).
 
+## Превʼю чернеток
+
+- Кнопка Preview в адмінці (`previewUrl` колекції `work`) веде на `/preview/start?slug=<slug>`: маршрут перевіряє, що токен із cookie `keystatic-gh-access-token` має право запису в репозиторій, вмикає Draft Mode і відкриває `/work/<slug>`. Локальний режим перевірки не потребує.
+- У превʼю кейси читаються з `main` на GitHub (ще до деплою), без кешу, разом із чернетками; картинки йдуть через `/preview/images/work/…`. Плашку «Режим превʼю» з кнопкою «Вийти з превʼю» додає layout сайту (`src/components/sections/PreviewBanner.tsx`).
+- Токен читає лише `src/lib/preview.ts`: його не логуємо, не кешуємо, не передаємо в клієнтські компоненти й у функції з `use cache`. Окремого токена GitHub не заводимо.
+
 ## Сторінки кейсів
 
 - `/work` (`src/app/(site)/work/page.tsx`): картки `WorkCard` опублікованих кейсів, порядок за `order`. `/work/<slug>`: обкладинка, назва, роль, рік, теги, текст (`src/components/sections/CaseBody.tsx`), блок «Інші роботи» (усі опубліковані кейси, крім поточного; без них блок не виводиться), посилання «← Усі роботи».
-- Дані читає лише `src/lib/work.ts` (Keystatic Reader, `use cache`); чернетки (`draft`) відсіюються там.
+- Дані читає лише `src/lib/work.ts` (Keystatic Reader, `use cache`); чернетки (`draft`) відсіюються там (крім режиму превʼю). `generateStaticParams` бере `getPublishedWorks()`.
 - Усі опубліковані кейси генеруються під час збірки. `ensureStatic = "navigation"` потрібен, щоб чернетка й невідома адреса віддавали саме 404 (`src/app/(site)/not-found.tsx`).
 - Повні адреси Open Graph беруться з `metadataBase` у layout сайту. Sitemap на сайті немає.
 - SEO кожної сторінки задає `pageMetadata()` з `src/lib/seo.ts` (title, description, Open Graph). Нова сторінка має викликати її, бо `openGraph` з layout не зливається. Спільна картинка для шерингу: `public/og-default.png` (1200×630); кейс бере свій `ogImage`, а без нього спільну.

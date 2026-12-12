@@ -79,6 +79,10 @@ export function WorkCard({
             alt={imageAlt}
             fill
             sizes="100vw"
+            // Картинки превʼю чернеток потребують cookie, тому без оптимізатора.
+            unoptimized={
+              typeof imageSrc === "string" && imageSrc.startsWith("/preview/")
+            }
             className={`object-cover${disabled ? " grayscale" : ""}`}
           />
         </span>

@@ -25,6 +25,8 @@ function Picture({ src, alt = "" }: ComponentProps<"img">) {
       height={810}
       sizes="100vw"
       className="h-auto w-full rounded-card"
+      // Оптимізатор не передає cookie, тому картинки превʼю беремо напряму.
+      unoptimized={src.startsWith("/preview/")}
     />
   );
 }

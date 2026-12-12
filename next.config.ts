@@ -12,7 +12,10 @@ const nextConfig: NextConfig = {
   },
   // Case pages read content files; keep them in the server bundle so that
   // an unknown or draft address can be answered with 404 at runtime.
+  // "/" and "/work" need them too: in preview mode they are read per request.
   outputFileTracingIncludes: {
+    "/": ["./src/content/work/**/*"],
+    "/work": ["./src/content/work/**/*"],
     "/work/[slug]": ["./src/content/work/**/*"],
   },
   // Built Storybook lives in public/storybook; serve its index at /storybook and /storybook/.

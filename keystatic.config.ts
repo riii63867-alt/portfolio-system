@@ -32,6 +32,8 @@ export default config({
       entryLayout: "content",
       format: { contentField: "body" },
       columns: ["title", "order", "draft"],
+      // Кнопка «Preview» в адмінці: відкриває кейс на сайті, і чернетку теж.
+      previewUrl: "/preview/start?slug={slug}",
       schema: {
         title: fields.text({
           label: "Title",
