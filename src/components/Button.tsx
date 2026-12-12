@@ -19,7 +19,7 @@ export type ButtonProps = Omit<
 
 // Shared: slanted shape, control radius, button text size, visible focus ring.
 const base =
-  "inline-block -skew-x-12 rounded-control border px-6 py-3 font-sans text-button " +
+  "inline-block skew-brand rounded-control border px-6 py-3 font-sans text-button " +
   "transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 " +
   "focus-visible:outline-accent-alt";
 
@@ -76,7 +76,7 @@ export function Button({
         }`}
       >
         {/* Counter-skew keeps the label upright. */}
-        <span className="inline-block skew-x-12">{children}</span>
+        <span className="inline-block skew-brand-upright">{children}</span>
       </button>
       {hasReason ? (
         <span id={reasonId} className="sr-only">
