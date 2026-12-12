@@ -18,7 +18,7 @@ const meta = {
       },
       description: {
         component: `
-Картка роботи в списку портфоліо: обкладинка, назва, короткий опис і, за потреби, теги та рік. Уся картка є одним посиланням (\`<a>\`), назва виводиться заголовком \`<h3>\` або \`<h2>\`.
+Картка роботи в списку портфоліо: обкладинка, назва, короткий опис і, за потреби, роль, теги та рік. Уся картка є одним посиланням (\`<a>\`), назва виводиться заголовком \`<h3>\` або \`<h2>\`.
 
 ### Параметри
 
@@ -31,6 +31,7 @@ const meta = {
 | \`href\` | адреса кейсу | немає |
 | \`disabled\` | \`true\` або \`false\` | \`false\` |
 | \`disabledReason\` | пояснення, чому картка вимкнена | немає |
+| \`workRole\` | роль автора, рядок «Роль: …» під назвою | немає |
 | \`tags\` | масив тегів під описом | немає |
 | \`year\` | рік роботи, справа під описом | немає |
 | \`headingLevel\` | \`2\` (одразу під \`<h1>\`) або \`3\` | \`3\` |
@@ -47,7 +48,7 @@ const meta = {
 ### Токени
 
 Кольори: \`line\`, \`surface\`, \`ink\`, \`ink-muted\` (також межа тегів), \`accent-alt\` (також текст тегів).
-Текст: \`text-lead\` разом із \`font-display\` для назви, \`text-body\` і \`text-caption\` разом із \`font-sans\`.
+Текст: \`text-lead\` разом із \`font-display\` для назви, \`text-body\` і \`text-caption\` (роль, теги, рік) разом із \`font-sans\`.
 Радіуси: \`rounded-card\`, \`rounded-control\` (теги). Пропорція: \`aspect-cover\`. Відступи: \`p-4\`, \`gap-4\`, \`gap-2\`, \`px-3\`, \`py-2\`.
 
 ### Коли використовувати
@@ -69,6 +70,7 @@ import cover from "@/assets/cover.jpg";
   imageSrc={cover}
   imageAlt="Екран застосунку"
   href="/work/case"
+  workRole="UI/UX дизайнер"
   tags={["Mobile app", "HR"]}
   year={2026}
 />
@@ -85,6 +87,7 @@ import cover from "@/assets/cover.jpg";
     href: { control: "text" },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
+    workRole: { control: "text" },
     tags: { control: "object" },
     year: { control: "number" },
     headingLevel: { control: "inline-radio", options: [2, 3] },
@@ -97,6 +100,7 @@ import cover from "@/assets/cover.jpg";
     imageAlt: "Екрани мобільного застосунку",
     href: "/works/student-bank",
     disabled: false,
+    workRole: "UI/UX дизайнер",
     tags: ["Mobile app", "Fintech"],
     year: 2026,
     headingLevel: 3,

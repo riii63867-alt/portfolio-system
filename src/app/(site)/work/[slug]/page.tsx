@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import placeholder from "@/assets/work-cover-placeholder.svg";
 import { TextLink } from "@/components/TextLink";
+import { WorkCard } from "@/components/WorkCard";
 import { CaseBody } from "@/components/sections/CaseBody";
+import { pageMetadata } from "@/lib/seo";
 import { getWork, getWorkBody, getWorks } from "@/lib/work";
 
 // Невідома адреса чи чернетка чекає на готову сторінку й одразу отримує 404,
@@ -23,17 +26,13 @@ export async function generateMetadata({
   const work = await getWork(slug);
   if (!work) notFound();
 
-  return {
+  return pageMetadata({
     title: work.title,
     description: work.description,
-    openGraph: {
-      type: "article",
-      title: work.title,
-      description: work.description,
-      url: `/work/${work.slug}`,
-      images: work.ogImage ? [work.ogImage] : undefined,
-    },
-  };
+    path: `/work/${work.slug}`,
+    type: "article",
+    image: work.ogImage,
+  });
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
@@ -41,6 +40,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const work = await getWork(slug);
   if (!work) notFound();
   const body = await getWorkBody(work.slug);
+  const others = (await getWorks()).filter((item) => item.slug !== work.slug);
 
   return (
     <article className="flex flex-col gap-6 pt-8">
@@ -84,6 +84,29 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         </ul>
       ) : null}
       <CaseBody content={body} />
+      {others.length > 0 ? (
+        <section aria-labelledby="other-works" className="mt-section">
+          <h2 id="other-works" className="font-display text-heading text-ink">
+            Інші роботи
+          </h2>
+          <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {others.map((item) => (
+              <li key={item.slug}>
+                <WorkCard
+                  title={item.title}
+                  description={item.description}
+                  imageSrc={item.cover ?? placeholder}
+                  imageAlt={item.coverAlt}
+                  href={`/work/${item.slug}`}
+                  tags={item.tags}
+                  year={item.year ?? undefined}
+                  workRole={item.role}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <p>
         <TextLink href="/work" standalone>
           ← Усі роботи

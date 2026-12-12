@@ -48,7 +48,7 @@
 Кожен компонент має одну історію `Components/<Назва>` з Controls і сторінку Docs (параметри, стани, токени, коли використовувати, приклад коду). Окремих історій по станах немає. Вузьку версію дивимось через Viewport у тулбарі Storybook.
 
 - `Button` (`src/components/Button.tsx`): кнопка дії. `variant`: `primary` (заливка `accent`) або `secondary` (заливка `canvas`, рамка й текст `accent`). Стани: default, hover (`accent-alt`), focus (контур `accent-alt`), disabled (`disabled` з `disabledReason`, через `aria-disabled`). Це `<button>`, посилань усередину не вкладати.
-- `WorkCard` (`src/components/WorkCard`): картка роботи: обкладинка `aspect-cover`, назва, опис, за потреби `tags` і `year`; `headingLevel` 2 або 3. Уся картка є одним посиланням. Стани: default, hover (рамка й назва `accent-alt`), focus, disabled (робота без кейсу, потрібен `disabledReason`).
+- `WorkCard` (`src/components/WorkCard`): картка роботи: обкладинка `aspect-cover`, назва, опис, за потреби `workRole` (рядок «Роль: …»), `tags` і `year`; `headingLevel` 2 або 3. Уся картка є одним посиланням. Стани: default, hover (рамка й назва `accent-alt`), focus, disabled (робота без кейсу, потрібен `disabledReason`).
 - `Navigation` (`src/components/Navigation`): навігація сайту. Пропси `brand` (ім'я зліва → `/`), `items` (`{ label, href }`) і `label`. Клієнтський файл (`'use client'` лише в ньому): поточну сторінку бере з `usePathname`, активному пункту ставить `accent` і `aria-current="page"` (адреси з якорем, як `/#cases`, активними не стають); переходи через `Link`. Стани пункту: default, hover і focus (`accent-alt`), active. Від 1024 пункти в рядок; на 375 і 768 справа кнопка «Меню» (disclosure: `aria-expanded`, `aria-controls`, закрите меню має `display: none` (клас `hidden`; атрибут `hidden` не годиться: Tailwind робить його `!important`), без `role="menu"`), список відкривається поверх сторінки. Escape повертає фокус на кнопку; меню закривається при зміні адреси й після натискання будь-якого пункту. Поле кнопки й пунктів не менше 44×44 px. Історії в Storybook: `appDirectory: true`, `navigation.pathname` для `/`, `/about`, `/contact`, `MenuClosed`, `MenuOpen`.
 - `Field` (`src/components/Field`): поле форми з міткою над ним, `type` `text`/`email` або `multiline`, `hint`, `error`. Стани: default, hover (межа `accent-alt`), focus, заповнене, помилка (`danger`, `aria-invalid`); `required` не ставить, на `<form>` потрібен `noValidate`.
 - `TextLink` (`src/components/TextLink`): текстове посилання (`href`, `children`, `external` для нової вкладки, `standalone` для окремого посилання не в реченні: зона натискання від 44 px). Стани: default (`accent`, підкреслення), hover (`accent-alt`), focus (контур `accent-alt`).
@@ -76,10 +76,11 @@
 
 ## Сторінки кейсів
 
-- `/work` (`src/app/(site)/work/page.tsx`): картки `WorkCard` опублікованих кейсів, порядок за `order`. `/work/<slug>`: обкладинка, назва, роль, рік, теги, текст (`src/components/sections/CaseBody.tsx`), посилання «← Усі роботи».
+- `/work` (`src/app/(site)/work/page.tsx`): картки `WorkCard` опублікованих кейсів, порядок за `order`. `/work/<slug>`: обкладинка, назва, роль, рік, теги, текст (`src/components/sections/CaseBody.tsx`), блок «Інші роботи» (усі опубліковані кейси, крім поточного; без них блок не виводиться), посилання «← Усі роботи».
 - Дані читає лише `src/lib/work.ts` (Keystatic Reader, `use cache`); чернетки (`draft`) відсіюються там.
 - Усі опубліковані кейси генеруються під час збірки. `ensureStatic = "navigation"` потрібен, щоб чернетка й невідома адреса віддавали саме 404 (`src/app/(site)/not-found.tsx`).
 - Повні адреси Open Graph беруться з `metadataBase` у layout сайту. Sitemap на сайті немає.
+- SEO кожної сторінки задає `pageMetadata()` з `src/lib/seo.ts` (title, description, Open Graph). Нова сторінка має викликати її, бо `openGraph` з layout не зливається. Спільна картинка для шерингу: `public/og-default.png` (1200×630); кейс бере свій `ogImage`, а без нього спільну.
 
 ## Правила
 

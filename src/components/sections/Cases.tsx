@@ -21,6 +21,7 @@ export async function Cases() {
             href={`/work/${work.slug}`}
             tags={work.tags}
             year={work.year ?? undefined}
+            workRole={work.role}
           />
         ))}
       </div>

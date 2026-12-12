@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import placeholder from "@/assets/work-cover-placeholder.svg";
 import { WorkCard } from "@/components/WorkCard";
+import { pageMetadata } from "@/lib/seo";
 import { getWorks } from "@/lib/work";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Роботи — Roman Andrushchenko",
   description:
     "Кейси UI/UX-дизайнера Roman Andrushchenko: вебсайти й мобільні застосунки.",
-};
+  path: "/work",
+});
 
 export default async function WorkPage() {
   const works = await getWorks();
@@ -27,6 +28,7 @@ export default async function WorkPage() {
                 href={`/work/${work.slug}`}
                 tags={work.tags}
                 year={work.year ?? undefined}
+                workRole={work.role}
                 headingLevel={2}
               />
             </li>

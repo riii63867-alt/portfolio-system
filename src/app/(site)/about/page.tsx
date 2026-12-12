@@ -2,6 +2,14 @@ import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutExperience } from "@/components/sections/AboutExperience";
 import { AboutFacts } from "@/components/sections/AboutFacts";
 import { AboutIntro } from "@/components/sections/AboutIntro";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Про мене — Roman Andrushchenko",
+  description:
+    "UI/UX-дизайнер із Харкова: досвід, навички й те, як зі мною працювати.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

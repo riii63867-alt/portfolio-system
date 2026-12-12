@@ -19,6 +19,8 @@ export type WorkCardProps = {
   disabledReason?: string;
   /** Рік роботи. Показується під описом. */
   year?: number;
+  /** Роль автора в проєкті. Показується під назвою. */
+  workRole?: string;
   /** Теги: платформа чи галузь. Показуються під описом. */
   tags?: string[];
   /** Рівень заголовка назви: 3 усередині секції з `<h2>`, 2 одразу під `<h1>`. */
@@ -46,6 +48,7 @@ export function WorkCard({
   disabled = false,
   disabledReason,
   year,
+  workRole,
   tags = [],
   headingLevel = 3,
 }: WorkCardProps) {
@@ -86,6 +89,9 @@ export function WorkCard({
         >
           {title}
         </Heading>
+        {workRole ? (
+          <p className="font-sans text-caption text-ink">Роль: {workRole}</p>
+        ) : null}
         <p className="font-sans text-body text-ink-muted">{description}</p>
         {hasMeta ? (
           <span className="mt-auto flex flex-wrap items-center gap-2 font-sans text-caption">
