@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { TextLink } from "@/components/TextLink";
 
-const EMAIL = "riii63867@gmail.com";
+const EMAIL = "andrushchenko.studio@gmail.com";
 const COPIED_MS = 3000;
 
 type CopyState = "idle" | "copied" | "failed";
