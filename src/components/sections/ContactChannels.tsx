@@ -9,6 +9,39 @@ const COPIED_MS = 3000;
 
 type CopyState = "idle" | "copied" | "failed";
 
+/** Запасний спосіб: тимчасове поле й execCommand. Повертає, чи вдалося. */
+function copyWithField(text: string): boolean {
+  const previousFocus = document.activeElement;
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.readOnly = true;
+  field.tabIndex = -1;
+  field.className = "sr-only";
+  document.body.appendChild(field);
+  try {
+    field.focus({ preventScroll: true });
+    field.select();
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    field.remove();
+    if (previousFocus instanceof HTMLElement) {
+      previousFocus.focus({ preventScroll: true });
+    }
+  }
+}
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    // Без Clipboard API тут буде TypeError, і спрацює запасний спосіб.
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return copyWithField(text);
+  }
+}
+
 /** «Контакти»: пошта з копіюванням і посилання на Behance. */
 export function ContactChannels() {
   const [state, setState] = useState<CopyState>("idle");
@@ -22,12 +55,10 @@ export function ContactChannels() {
 
   async function copyEmail() {
     if (timerRef.current) clearTimeout(timerRef.current);
-    try {
-      if (!navigator.clipboard) throw new Error("no clipboard");
-      await navigator.clipboard.writeText(EMAIL);
+    if (await copyText(EMAIL)) {
       setState("copied");
       timerRef.current = setTimeout(() => setState("idle"), COPIED_MS);
-    } catch {
+    } else {
       setState("failed");
     }
   }
