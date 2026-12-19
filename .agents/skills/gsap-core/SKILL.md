@@ -224,15 +224,15 @@ mm.add(
   (context) => {
     const { isDesktop, reduceMotion } = context.conditions;
     gsap.to(".box", {
-      rotation: isDesktop ? 360 : 180,
-      duration: reduceMotion ? 0 : 2  // skip animation when user prefers reduced motion
+      rotation: reduceMotion ? 0 : (isDesktop ? 360 : 180), // no movement for reduced motion
+      opacity: 1 // keep the fade (opacity change)
     });
     return () => { /* optional cleanup when no condition matches */ };
   }
 );
 ```
 
-Respecting **prefers-reduced-motion** is important for users with vestibular disorders. Use `duration: 0` or skip the animation when `reduceMotion` is true. Do not nest **gsap.context()** inside matchMedia — matchMedia creates a context internally; use **mm.revert()** only.
+Respecting **prefers-reduced-motion** is important for users with vestibular disorders. **Project rule (portfolio-system):** when `reduceMotion` is true, remove movement (`x`/`y`/`xPercent`/`yPercent`), scaling (including button press and card enlarge), clip-path photo reveals, line drawing and parallax; keep fades (opacity changes) and the crossfade between pages. Do not use `duration: 0` for fades: keep the shared durations from `src/lib/motion.ts`. Do not nest **gsap.context()** inside matchMedia — matchMedia creates a context internally; use **mm.revert()** only.
 
 Full docs: [gsap.matchMedia()](https://gsap.com/docs/v3/GSAP/gsap.matchMedia/). For immediate re-run of all matching handlers (e.g. after toggling a reduced-motion control), use **gsap.matchMediaRefresh()**.
 

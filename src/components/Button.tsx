@@ -27,18 +27,19 @@ const base =
 // globals.css), which adds no border width, so size and the skew do not change.
 // `enabled:` keeps a button disabled by a surrounding <fieldset> (the form while sending)
 // at rest. Primary: blue fill, yellow border and glow (neon-accent). Secondary: blue
-// border and glow, the text stays yellow. Press: scale-95 (the separate `scale` property).
+// border and glow, the text stays yellow. Press: scale-95 (the separate `scale` property), only without
+// prefers-reduced-motion (motion-safe).
 const variants = {
   primary:
     "border-accent bg-accent text-canvas cursor-pointer neon-accent " +
     "enabled:hover:bg-accent-alt enabled:hover:neon-glow " +
     "enabled:focus-visible:bg-accent-alt enabled:focus-visible:neon-glow " +
-    "enabled:active:scale-95",
+    "motion-safe:enabled:active:scale-95",
   secondary:
     "border-accent bg-canvas text-accent cursor-pointer " +
     "enabled:hover:border-accent-alt enabled:hover:neon-glow " +
     "enabled:focus-visible:border-accent-alt enabled:focus-visible:neon-glow " +
-    "enabled:active:scale-95",
+    "motion-safe:enabled:active:scale-95",
 } as const;
 
 // Disabled looks the same for both variants and keeps text contrast high.

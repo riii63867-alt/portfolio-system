@@ -36,7 +36,7 @@ const base =
 // the border width does not change, so the card keeps its size.
 const enabledStyle =
   "border-line hover:border-accent-alt hover:neon-glow " +
-  "focus-visible:border-accent-alt focus-visible:neon-glow active:scale-98";
+  "focus-visible:border-accent-alt focus-visible:neon-glow motion-safe:active:scale-98";
 const disabledStyle = "cursor-not-allowed border-ink-muted";
 
 /**

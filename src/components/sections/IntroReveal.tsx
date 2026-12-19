@@ -12,7 +12,8 @@ import { easeOut, easeReveal, intro, introMaxDuration } from "@/lib/motion";
  * дочірні елементи по черзі), "photo" (розкривається згори вниз).
  * Немає якогось елемента, його просто пропускаємо.
  * До старту елементи сховані CSS (globals.css), тому екран не блимає.
- * Без руху (prefers-reduced-motion) усе показується одразу.
+ * При prefers-reduced-motion лишається лише проявлення (зміна прозорості): без зсуву,
+ * розкриття фото й паралаксу.
  */
 export function IntroReveal({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -133,7 +134,46 @@ export function IntroReveal({ children }: { children: ReactNode }) {
         root.setAttribute("data-ready", "");
       });
 
+      // Reduced motion: тільки проявлення (прозорість), без зсуву, розкриття фото й паралаксу.
       mm.add("(prefers-reduced-motion: reduce)", () => {
+        if (root.hasAttribute("data-played")) {
+          root.querySelectorAll<HTMLElement>("[data-intro]").forEach((el) => {
+            showNow(el, ...Array.from(el.children));
+          });
+          root.setAttribute("data-ready", "");
+          return;
+        }
+
+        const tl = gsap.timeline({
+          defaults: { ease: easeOut },
+          onStart: () => root.setAttribute("data-played", ""),
+        });
+        const fade = (
+          targets: gsap.TweenTarget,
+          { duration, stagger, at }: { duration: number; stagger?: number; at: number },
+        ) =>
+          tl.fromTo(
+            targets,
+            { opacity: 0 },
+            {
+              opacity: 1,
+              duration,
+              stagger: stagger ? { amount: stagger } : 0,
+              clearProps: "opacity,transition",
+            },
+            at,
+          );
+
+        const buttons = pick("actions").flatMap((a) => Array.from(a.children));
+        // CSS-перехід на opacity у кнопок ламає покадрову анімацію (див. вище).
+        gsap.set(buttons, { transition: "none" });
+
+        if (pick("title").length) fade(pick("title"), intro.title);
+        if (pick("text").length) fade(pick("text"), intro.text);
+        if (buttons.length) fade(buttons, intro.actions);
+        if (pick("photo").length) fade(pick("photo"), intro.photo);
+
+        if (tl.duration() > introMaxDuration) tl.duration(introMaxDuration);
         root.setAttribute("data-ready", "");
       });
     },

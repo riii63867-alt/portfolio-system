@@ -206,12 +206,12 @@
   }
 }
 
+/* Reduced motion: no photo unveiling, the photo fades in like everything else. */
 @media (prefers-reduced-motion: reduce) {
-  [data-intro-root]:not([data-ready]) [data-intro],
   [data-intro-root]:not([data-ready]) [data-intro="photo"] {
-    opacity: 1;
+    opacity: 0;
     clip-path: none;
-    animation: none;
+    animation-name: intro-fallback;
   }
 }
 
@@ -233,19 +233,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal-root]:not([data-ready]) [data-reveal],
   [data-reveal-root]:not([data-ready]) [data-reveal="photo"] {
-    opacity: 1;
+    opacity: 0;
     clip-path: none;
-    animation: none;
+    animation-name: intro-fallback;
   }
 }
 
 /*
   Page transition (src/app/(site)/template.tsx): a crossfade of the page content
   when moving between pages. Only opacity changes, nothing moves. The overlay lets
-  clicks through, so the page stays usable while it plays. No animation for
-  reduced-motion users: the page swaps at once.
+  clicks through, so the page stays usable while it plays. Reduced-motion users keep
+  the same 200 ms crossfade; only movement and scaling of the snapshots (the group
+  animation) is skipped.
 */
 ::view-transition-old(*),
 ::view-transition-new(*) {
@@ -258,10 +258,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
+  ::view-transition-group(*) {
+    animation: none;
   }
 }

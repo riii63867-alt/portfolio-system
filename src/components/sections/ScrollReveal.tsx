@@ -50,7 +50,8 @@ const photoShown = "inset(0 0 0% 0)";
  * "item" (рядок списку чи картка; сусідні виходять по черзі, фото картки розкривається),
  * "photo" (розкривається згори вниз). Фото рухається за скролом.
  * Кожен елемент з'являється один раз (і не повторюється при поверненні на сторінку). До старту елементи сховані CSS (globals.css).
- * Без руху (prefers-reduced-motion) усе показується одразу.
+ * При prefers-reduced-motion лишається лише проявлення (зміна прозорості): без зсуву,
+ * розкриття фото й паралаксу.
  */
 export function ScrollReveal({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -174,8 +175,58 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
         return () => observer.disconnect();
       });
 
+      // Reduced motion: тільки проявлення (прозорість) при скролі, без зсуву, по словах,
+      // розкриття фото й паралаксу.
       mm.add("(prefers-reduced-motion: reduce)", () => {
+        const single = [...pick("title"), ...pick("text"), ...pick("photo")];
+        single.filter(isSeen).forEach((el) => showNow(el));
+        single.filter((el) => !isSeen(el)).forEach((el) => {
+          const duration =
+            el.dataset.reveal === "title"
+              ? scrollReveal.title.duration
+              : el.dataset.reveal === "photo"
+                ? scrollReveal.photo.duration
+                : scrollReveal.text.duration;
+          gsap.fromTo(
+            el,
+            { opacity: 0 },
+            {
+              opacity: 1,
+              duration,
+              ease: easeOut,
+              clearProps: "opacity",
+              onStart: () => markSeen(el),
+              scrollTrigger: { trigger: el, start: revealStart, once: true },
+            },
+          );
+        });
+
+        const items = pick("item");
+        items.filter(isSeen).forEach((item) => showNow(item));
+        const fresh = items.filter((item) => !isSeen(item));
+        if (fresh.length > 0) {
+          gsap.set(fresh, { opacity: 0 });
+          ScrollTrigger.batch(fresh, {
+            start: revealStart,
+            once: true,
+            onEnter: (batch) => {
+              markSeen(...batch);
+              gsap.to(batch, {
+                opacity: 1,
+                duration: scrollReveal.item.duration,
+                ease: easeOut,
+                stagger: scrollReveal.item.stagger,
+                clearProps: "opacity",
+              });
+            },
+          });
+        }
+
         root.setAttribute("data-ready", "");
+
+        const observer = new ResizeObserver(scheduleRefresh);
+        observer.observe(document.body);
+        return () => observer.disconnect();
       });
     },
     { scope: rootRef },
