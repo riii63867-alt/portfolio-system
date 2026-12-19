@@ -7,39 +7,19 @@ function jumpTo(hash: string) {
   window.location.hash = hash;
 }
 
-// Hover and keyboard focus of the hero buttons; the primary pair is also used by the
-// contact form's submit button. `!` wins over the Button variant's own hover colors.
-// The 1px border plus ring-2 (a box-shadow) gives a 3px edge without changing the button size;
-// the shape is a skew transform, so the ring follows the parallelogram.
-// The transition itself (colors, ring, glow, press scale; 200 ms) is set on Button as
-// `transition-state`. It leaves opacity out, so it does not fight the intro animation.
-// shadow-glow adds a soft halo; Tailwind stacks it with the ring.
-export const primaryHover =
-  "hover:bg-accent-alt! hover:border-accent! hover:text-canvas! hover:ring-2 hover:ring-accent " +
-  "hover:shadow-glow hover:shadow-accent/50 " +
-  "focus-visible:bg-accent-alt! focus-visible:border-accent! focus-visible:text-canvas! " +
-  "focus-visible:ring-2 focus-visible:ring-accent " +
-  "focus-visible:shadow-glow focus-visible:shadow-accent/50";
-const secondaryHover =
-  "hover:border-accent-alt! hover:text-accent! hover:ring-2 hover:ring-accent-alt " +
-  "hover:shadow-glow hover:shadow-accent-alt/50 " +
-  "focus-visible:border-accent-alt! focus-visible:text-accent! " +
-  "focus-visible:ring-2 focus-visible:ring-accent-alt " +
-  "focus-visible:shadow-glow focus-visible:shadow-accent-alt/50";
-
 /** Дві кнопки героя: перша веде до контактів, друга до робіт. */
 export function HeroActions() {
   return (
     <div data-intro="actions" className="flex flex-col gap-4 md:flex-row md:flex-wrap">
       <Button
-        className={`mx-2 md:mx-0 ${primaryHover}`}
+        className="mx-2 md:mx-0"
         onClick={() => jumpTo("#contacts")}
       >
         Написати мені
       </Button>
       <Button
         variant="secondary"
-        className={`mx-2 md:mx-0 ${secondaryHover}`}
+        className="mx-2 md:mx-0"
         onClick={() => jumpTo("#cases")}
       >
         Дивитися роботи

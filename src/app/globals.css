@@ -94,7 +94,7 @@
 */
 @utility transition-state {
   transition-property: color, background-color, border-color, outline-color,
-    box-shadow, scale;
+    box-shadow, text-shadow, text-decoration-thickness, scale;
   transition-duration: 200ms;
   transition-timing-function: ease-out;
   @media (prefers-reduced-motion: reduce) {
@@ -103,17 +103,60 @@
 }
 
 /*
-  Neon line glow for hover and focus (WorkCard): two blurred box-shadow layers in
-  accent-alt, a narrow bright one next to the border and a wider, fainter one
+  Neon line glow for hover and focus (WorkCard, hero and form buttons): two blurred
+  box-shadow layers, a narrow bright one next to the border and a wider, fainter one
   further out that fades into the dark. Sizes come from the spacing scale (2 and
-  6). It adds no border width, so the box does not change size.
+  6). It adds no border width, so the box does not change size. The colour is
+  accent-alt; add neon-accent to the same element to make it accent (yellow).
 */
+@utility neon-accent {
+  --neon: var(--color-accent);
+}
+
 @utility neon-glow {
   box-shadow:
+    0 0 calc(var(--spacing) * 2)
+      color-mix(in srgb, var(--neon, var(--color-accent-alt)) 80%, transparent),
+    0 0 calc(var(--spacing) * 6)
+      color-mix(in srgb, var(--neon, var(--color-accent-alt)) 35%, transparent);
+}
+
+/*
+  Neon glow for text (the logo in the header), same idea as neon-glow: two blurred
+  text-shadow layers, a narrow bright yellow one and a wider, fainter one with a
+  light accent-alt tint on the outer edge. Sizes from the spacing scale (2 and 6).
+  Text-shadow takes no space, so the layout does not move.
+*/
+@utility neon-text {
+  text-shadow:
+    0 0 calc(var(--spacing) * 2)
+      color-mix(in srgb, var(--color-accent) 80%, transparent),
+    0 0 calc(var(--spacing) * 6)
+      color-mix(
+        in srgb,
+        color-mix(in srgb, var(--color-accent) 85%, var(--color-accent-alt)) 40%,
+        transparent
+      );
+}
+
+/*
+  Blue (accent-alt) versions of the text glow for the menu items: neon-text-alt is
+  the full glow (hover, focus), neon-text-soft a light one for the current page.
+*/
+@utility neon-text-alt {
+  text-shadow:
     0 0 calc(var(--spacing) * 2)
       color-mix(in srgb, var(--color-accent-alt) 80%, transparent),
     0 0 calc(var(--spacing) * 6)
       color-mix(in srgb, var(--color-accent-alt) 35%, transparent);
+}
+
+@utility neon-text-soft {
+  text-shadow:
+    0 0 calc(var(--spacing) * 2)
+      color-mix(in srgb, var(--color-accent-alt) 40%, transparent),
+    0 0 calc(var(--spacing) * 6)
+      color-mix(in srgb, var(--color-accent-alt) 15%, transparent);
 }
 
 /*

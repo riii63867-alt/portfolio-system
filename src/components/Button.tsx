@@ -23,11 +23,22 @@ const base =
   "transition-state focus-visible:outline-2 focus-visible:outline-offset-2 " +
   "focus-visible:outline-accent-alt";
 
+// Hover and keyboard focus: a thin bright border plus a two-layer neon glow (neon-glow,
+// globals.css), which adds no border width, so size and the skew do not change.
+// `enabled:` keeps a button disabled by a surrounding <fieldset> (the form while sending)
+// at rest. Primary: blue fill, yellow border and glow (neon-accent). Secondary: blue
+// border and glow, the text stays yellow. Press: scale-95 (the separate `scale` property).
 const variants = {
   primary:
-    "border-accent bg-accent text-canvas cursor-pointer active:scale-95 hover:border-accent-alt hover:bg-accent-alt",
+    "border-accent bg-accent text-canvas cursor-pointer neon-accent " +
+    "enabled:hover:bg-accent-alt enabled:hover:neon-glow " +
+    "enabled:focus-visible:bg-accent-alt enabled:focus-visible:neon-glow " +
+    "enabled:active:scale-95",
   secondary:
-    "border-accent bg-canvas text-accent cursor-pointer active:scale-95 hover:border-accent-alt hover:text-accent-alt",
+    "border-accent bg-canvas text-accent cursor-pointer " +
+    "enabled:hover:border-accent-alt enabled:hover:neon-glow " +
+    "enabled:focus-visible:border-accent-alt enabled:focus-visible:neon-glow " +
+    "enabled:active:scale-95",
 } as const;
 
 // Disabled looks the same for both variants and keeps text contrast high.

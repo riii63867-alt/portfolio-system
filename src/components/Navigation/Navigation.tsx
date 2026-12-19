@@ -22,16 +22,23 @@ export type NavigationProps = {
   label?: string;
 };
 
-// Shared by every item: control radius, scale spacing, visible ring on focus.
-// The border is transparent by default so hover can show the ring without shifting layout.
+// Shared by every item: control radius, scale spacing.
+// The transparent border stays as it is (never changes), so the item keeps its size.
 // py-3 plus the line height keeps the hit area at 44px or more.
+// Hover: only a neon glow on the letters (text-shadow). Keyboard focus: the same glow plus
+// a 2px underline (text-decoration, so no size change); they replace the rectangular
+// outline, which is switched off. focus-visible turns the transition off, so focus shows at once.
 const itemBase =
   "block rounded-control border border-transparent px-4 py-3 font-sans text-label " +
-  "transition-colors hover:border-accent-alt " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-alt";
+  "transition-state decoration-2 decoration-accent-alt underline-offset-4 " +
+  "focus-visible:underline focus-visible:transition-none focus-visible:outline-none";
 
-const itemDefault = "text-ink hover:text-accent-alt focus-visible:text-accent-alt";
-const itemActive = "text-accent hover:text-accent-alt focus-visible:text-accent-alt";
+const itemDefault =
+  "text-ink hover:text-accent-alt hover:neon-text-alt " +
+  "focus-visible:text-accent-alt focus-visible:neon-text-alt";
+// Current page: blue with a light glow; hover and focus make the glow full.
+const itemActive =
+  "text-accent-alt neon-text-soft hover:neon-text-alt focus-visible:neon-text-alt";
 
 /**
  * Навігація сайту: ім'я зліва, пункти в рядок на широкому екрані, меню з кнопкою на вузькому.
@@ -69,8 +76,6 @@ export function Navigation({
     }
   }
 
-  const brandCurrent = isCurrent(brand.href);
-
   return (
     <nav
       aria-label={label}
@@ -79,8 +84,7 @@ export function Navigation({
     >
       <Link
         href={brand.href}
-        aria-current={brandCurrent ? "page" : undefined}
-        className={`rounded-control py-3 font-display text-lead font-bold transition-colors hover:text-accent-alt focus-visible:text-accent-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-alt ${brandCurrent ? "text-accent" : "text-ink"}`}
+        className={`rounded-control py-3 font-display text-lead font-bold text-accent outline-accent-alt transition-state hover:text-accent hover:neon-text focus-visible:text-accent focus-visible:neon-text focus-visible:outline-2 focus-visible:outline-offset-2`}
       >
         {brand.label}
       </Link>

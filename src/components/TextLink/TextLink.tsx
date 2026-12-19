@@ -12,9 +12,14 @@ export type TextLinkProps = {
 };
 
 // Font family and size are inherited from the surrounding text.
+// Hover: blue letters with a neon glow (text-shadow). Keyboard focus: the same glow and the
+// underline thickens from 1px to 2px; no rectangular outline. None of this changes the box,
+// so size, position and line breaks stay as they are. Transition 200 ms (transition-state).
 const style =
-  "rounded-control text-accent underline transition-colors hover:text-accent-alt " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-alt";
+  "rounded-control text-accent underline decoration-1 transition-state " +
+  "hover:text-accent-alt hover:neon-text-alt " +
+  "focus-visible:text-accent-alt focus-visible:neon-text-alt focus-visible:decoration-2 " +
+  "focus-visible:outline-none";
 
 /**
  * Текстове посилання всередині речення або списку.

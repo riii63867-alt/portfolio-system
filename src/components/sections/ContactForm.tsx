@@ -7,16 +7,12 @@ import { Field } from "@/components/Field";
 import { TextLink } from "@/components/TextLink";
 import { sendContact } from "./contactAction";
 import type { ContactField, ContactState } from "./contactAction";
-import { primaryHover } from "./HeroActions";
 
 const initialState: ContactState = {
   status: "idle",
   errors: {},
   values: { name: "", email: "", message: "" },
 };
-
-// While sending, the button stays as it is at rest: this cancels the variant's own hover.
-const noHover = "hover:border-accent! hover:bg-accent!";
 
 // Order of the fields on screen, used by the error summary.
 const fields: ContactField[] = ["name", "email", "message"];
@@ -156,10 +152,7 @@ export function ContactForm() {
             <div className="flex flex-col gap-3">
               {/* Button has no native `disabled` prop, so the fieldset sets it while sending. */}
               <fieldset disabled={pending} className="flex flex-col md:items-start">
-                <Button
-                  type="submit"
-                  className={`mx-2 md:mx-0 ${pending ? noHover : primaryHover}`}
-                >
+                <Button type="submit" className="mx-2 md:mx-0">
                   {pending ? "Надсилаю…" : "Надіслати повідомлення"}
                 </Button>
               </fieldset>
