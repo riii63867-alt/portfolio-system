@@ -240,3 +240,28 @@
     animation: none;
   }
 }
+
+/*
+  Page transition (src/app/(site)/template.tsx): a crossfade of the page content
+  when moving between pages. Only opacity changes, nothing moves. The overlay lets
+  clicks through, so the page stays usable while it plays. No animation for
+  reduced-motion users: the page swaps at once.
+*/
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
