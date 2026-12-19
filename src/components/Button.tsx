@@ -20,14 +20,14 @@ export type ButtonProps = Omit<
 // Shared: slanted shape, control radius, button text size, visible focus ring.
 const base =
   "inline-block skew-brand rounded-control border px-6 py-3 font-sans text-button " +
-  "transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "transition-state focus-visible:outline-2 focus-visible:outline-offset-2 " +
   "focus-visible:outline-accent-alt";
 
 const variants = {
   primary:
-    "border-accent bg-accent text-canvas cursor-pointer hover:border-accent-alt hover:bg-accent-alt",
+    "border-accent bg-accent text-canvas cursor-pointer active:scale-95 hover:border-accent-alt hover:bg-accent-alt",
   secondary:
-    "border-accent bg-canvas text-accent cursor-pointer hover:border-accent-alt hover:text-accent-alt",
+    "border-accent bg-canvas text-accent cursor-pointer active:scale-95 hover:border-accent-alt hover:text-accent-alt",
 } as const;
 
 // Disabled looks the same for both variants and keeps text contrast high.

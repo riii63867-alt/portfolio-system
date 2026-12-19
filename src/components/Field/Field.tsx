@@ -24,10 +24,11 @@ export type FieldProps = {
 // Shared by input and textarea: control radius, body text, visible focus ring.
 const control =
   "w-full rounded-control border bg-canvas px-4 py-3 font-sans text-body text-ink " +
-  "transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "transition-state focus-visible:outline-2 focus-visible:outline-offset-2 " +
   "focus-visible:outline-accent-alt";
 
-const controlDefault = "border-ink-muted hover:border-accent-alt";
+const controlDefault =
+  "border-ink-muted hover:border-accent-alt focus:border-accent-alt";
 const controlError = "border-danger";
 
 /**

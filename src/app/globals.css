@@ -87,6 +87,36 @@
 }
 
 /*
+  Short state change (hover, focus, press), 200 ms. Opacity is left out on purpose:
+  GSAP drives it during the intro and scroll reveal, and a CSS transition on it
+  makes the animation lag. `scale` is its own property, so pressing a skewed
+  button does not touch the skew in `transform`. No motion for reduced-motion users.
+*/
+@utility transition-state {
+  transition-property: color, background-color, border-color, outline-color,
+    box-shadow, scale;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/*
+  Neon line glow for hover and focus (WorkCard): two blurred box-shadow layers in
+  accent-alt, a narrow bright one next to the border and a wider, fainter one
+  further out that fades into the dark. Sizes come from the spacing scale (2 and
+  6). It adds no border width, so the box does not change size.
+*/
+@utility neon-glow {
+  box-shadow:
+    0 0 calc(var(--spacing) * 2)
+      color-mix(in srgb, var(--color-accent-alt) 80%, transparent),
+    0 0 calc(var(--spacing) * 6)
+      color-mix(in srgb, var(--color-accent-alt) 35%, transparent);
+}
+
+/*
   Parallelogram background with an accent outline, behind straight content.
   Only the ::before layer is skewed, so sides stay parallel to the buttons at
   any height. The element must be positioned and form a stacking context

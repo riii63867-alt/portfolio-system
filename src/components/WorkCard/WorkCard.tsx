@@ -29,10 +29,14 @@ export type WorkCardProps = {
 
 // Whole card is one link: square corners from the card radius token, spacing from the scale.
 const base =
-  "group flex flex-1 flex-col gap-4 rounded-card border bg-surface p-4 transition-colors " +
+  "group flex flex-1 flex-col gap-4 rounded-card border bg-surface p-4 transition-state " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-alt";
 
-const enabledStyle = "border-line hover:border-accent-alt";
+// Thin accent-alt border plus a two-layer neon glow (box-shadow, see neon-glow):
+// the border width does not change, so the card keeps its size.
+const enabledStyle =
+  "border-line hover:border-accent-alt hover:neon-glow " +
+  "focus-visible:border-accent-alt focus-visible:neon-glow active:scale-98";
 const disabledStyle = "cursor-not-allowed border-ink-muted";
 
 /**

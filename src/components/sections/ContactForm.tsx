@@ -7,7 +7,7 @@ import { Field } from "@/components/Field";
 import { TextLink } from "@/components/TextLink";
 import { sendContact } from "./contactAction";
 import type { ContactField, ContactState } from "./contactAction";
-import { motion, primaryHover } from "./HeroActions";
+import { primaryHover } from "./HeroActions";
 
 const initialState: ContactState = {
   status: "idle",
@@ -158,7 +158,7 @@ export function ContactForm() {
               <fieldset disabled={pending} className="flex flex-col md:items-start">
                 <Button
                   type="submit"
-                  className={`mx-2 md:mx-0 ${motion} ${pending ? noHover : primaryHover}`}
+                  className={`mx-2 md:mx-0 ${pending ? noHover : primaryHover}`}
                 >
                   {pending ? "Надсилаю…" : "Надіслати повідомлення"}
                 </Button>

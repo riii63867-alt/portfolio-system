@@ -36,7 +36,8 @@ const meta = {
 
 - **default**: межа \`ink-muted\`, заливка \`canvas\`, текст \`ink\`.
 - **hover**: межа \`accent-alt\`.
-- **focus**: контур \`accent-alt\`, його не прибирають.
+- **focus**: контур \`accent-alt\`, його не прибирають; межа теж \`accent-alt\`. Те саме під час введення тексту.
+- Зміни меж і контуру йдуть за 200 мс (\`transition-state\`), без руху для \`prefers-reduced-motion: reduce\`.
 - **заповнене**: у полі є значення, текст \`ink\`. У Controls вмикається через \`defaultValue\`.
 - **помилка** (\`error\`): межа \`danger\`, під полем іконка й текст \`danger\`. Підказка в цей час прихована.
 
