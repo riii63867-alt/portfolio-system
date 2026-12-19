@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import placeholder from "@/assets/work-cover-placeholder.svg";
 import { TextLink } from "@/components/TextLink";
 import { WorkCard } from "@/components/WorkCard";
+import { IntroReveal } from "@/components/sections/IntroReveal";
+import { ScrollReveal } from "@/components/sections/ScrollReveal";
 import { CaseBody } from "@/components/sections/CaseBody";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -49,9 +51,10 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const others = (await getWorks()).filter((item) => item.slug !== work.slug);
 
   return (
+    <IntroReveal>
     <article className="flex flex-col gap-6 pt-8">
       {work.cover ? (
-        <div className="relative aspect-cover w-full overflow-hidden rounded-card border border-line">
+        <div data-intro="photo" data-parallax className="relative aspect-cover w-full overflow-hidden rounded-card border border-line">
           <Image
             src={work.cover}
             alt={work.coverAlt}
@@ -63,8 +66,8 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
           />
         </div>
       ) : null}
-      <h1 className="font-display text-heading text-ink">{work.title}</h1>
-      <dl className="flex flex-col gap-2 text-body md:flex-row md:gap-8">
+      <h1 data-intro="title" className="font-display text-heading text-ink">{work.title}</h1>
+      <dl data-intro="text" className="flex flex-col gap-2 text-body md:flex-row md:gap-8">
         {work.role ? (
           <div className="flex gap-2">
             <dt className="text-ink-muted">Роль:</dt>
@@ -79,7 +82,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         ) : null}
       </dl>
       {work.tags.length > 0 ? (
-        <ul aria-label="Теги" className="flex flex-wrap gap-2">
+        <ul data-intro="text" aria-label="Теги" className="flex flex-wrap gap-2">
           {work.tags.map((tag) => (
             <li
               key={tag}
@@ -90,15 +93,16 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
           ))}
         </ul>
       ) : null}
+      <ScrollReveal>
       <CaseBody content={body} />
       {others.length > 0 ? (
         <section aria-labelledby="other-works" className="mt-section">
-          <h2 id="other-works" className="font-display text-heading text-ink">
+          <h2 id="other-works" data-reveal="title" className="font-display text-heading text-ink">
             Інші роботи
           </h2>
           <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {others.map((item) => (
-              <li key={item.slug}>
+              <li key={item.slug} data-reveal="item">
                 <WorkCard
                   title={item.title}
                   description={item.description}
@@ -114,11 +118,13 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
           </ul>
         </section>
       ) : null}
-      <p>
+      <p data-reveal="text">
         <TextLink href="/work" standalone>
           ← Усі роботи
         </TextLink>
       </p>
+      </ScrollReveal>
     </article>
+    </IntroReveal>
   );
 }

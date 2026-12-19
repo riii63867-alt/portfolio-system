@@ -9,25 +9,27 @@ type Children = { children?: ReactNode };
 function Heading({ level, children }: Children & { level: number }) {
   // h1 на сторінці один (назва кейсу), тому в тексті починаємо з h2.
   if (level <= 2) {
-    return <h2 className="mt-4 font-display text-heading text-ink">{children}</h2>;
+    return <h2 data-reveal="title" className="mt-4 font-display text-heading text-ink">{children}</h2>;
   }
-  return <h3 className="mt-2 font-display text-lead text-ink">{children}</h3>;
+  return <h3 data-reveal="text" className="mt-2 font-display text-lead text-ink">{children}</h3>;
 }
 
 function Picture({ src, alt = "" }: ComponentProps<"img">) {
   if (typeof src !== "string") return null;
   return (
     // Розміри лише резервують місце: h-auto бере пропорцію самої картинки.
+    <span data-reveal="photo" className="block overflow-hidden rounded-card">
     <Image
       src={src}
       alt={alt}
       width={1440}
       height={810}
       sizes="100vw"
-      className="h-auto w-full rounded-card"
+      className="h-auto w-full"
       // Оптимізатор не передає cookie, тому картинки превʼю беремо напряму.
       unoptimized={src.startsWith("/preview/")}
     />
+    </span>
   );
 }
 
@@ -46,12 +48,19 @@ const components = {
   Heading,
   Picture,
   List,
-  Paragraph: ({ children }: Children) => <p className="max-w-text">{children}</p>,
+  // Абзац лише з картинок: без <p>, щоб не вкладати блок у абзац. Ширина як у тексту.
+  Figure: ({ children }: Children) => <div className="max-w-text">{children}</div>,
+  Item: ({ children }: Children) => <li data-reveal="item">{children}</li>,
+  Paragraph: ({ children }: Children) => (
+    <p data-reveal="text" className="max-w-text">
+      {children}
+    </p>
+  ),
   Link: ({ href, children }: Children & { href: string }) => (
     <TextLink href={href}>{children}</TextLink>
   ),
   Quote: ({ children }: Children) => (
-    <blockquote className="border-l-2 border-accent pl-4 text-ink-muted">
+    <blockquote data-reveal="text" className="border-l-2 border-accent pl-4 text-ink-muted">
       {children}
     </blockquote>
   ),
@@ -63,6 +72,7 @@ const byTag: Record<string, string> = {
   p: "Paragraph",
   a: "Link",
   blockquote: "Quote",
+  li: "Item",
 };
 
 function withComponents(node: RenderableTreeNode): RenderableTreeNode {
@@ -70,6 +80,15 @@ function withComponents(node: RenderableTreeNode): RenderableTreeNode {
   if (!Markdoc.Tag.isTag(node)) return node;
 
   const children = node.children.map(withComponents);
+  const onlyImages =
+    node.name === "p" &&
+    children.length > 0 &&
+    children.every(
+      (child) =>
+        (Markdoc.Tag.isTag(child) && child.name === "Picture") ||
+        (typeof child === "string" && child.trim() === ""),
+    );
+  if (onlyImages) return { ...node, name: "Figure", children };
   const heading = /^h([1-6])$/.exec(node.name);
   if (heading) {
     return { ...node, name: "Heading", attributes: { level: Number(heading[1]) }, children };

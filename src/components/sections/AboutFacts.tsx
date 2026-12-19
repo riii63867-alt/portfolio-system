@@ -1,3 +1,5 @@
+import { ScrollReveal } from "./ScrollReveal";
+
 const facts = [
   "Перед макетом аналізую конкурентів.",
   "Для застосунку пошуку роботи JobMatch будував userflow.",
@@ -8,17 +10,19 @@ const facts = [
 /** «Про мене»: факти. */
 export function AboutFacts() {
   return (
+    <ScrollReveal>
     <section id="about-facts" className="mt-section scroll-mt-8">
-      <h2 className="font-display text-heading text-ink">
+      <h2 data-reveal="title" className="font-display text-heading text-ink">
         Кілька фактів про мене
       </h2>
       <ul className="mt-6 grid gap-6 lg:grid-cols-2">
         {facts.map((fact) => (
-          <li key={fact} className="max-w-text font-sans text-body text-ink">
+          <li key={fact} data-reveal="item" className="max-w-text font-sans text-body text-ink">
             {fact}
           </li>
         ))}
       </ul>
     </section>
+    </ScrollReveal>
   );
 }

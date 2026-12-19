@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { TextLink } from "@/components/TextLink";
+import { ScrollReveal } from "./ScrollReveal";
 
 const EMAIL = "andrushchenko.studio@gmail.com";
 const COPIED_MS = 3000;
@@ -64,14 +65,15 @@ export function ContactChannels() {
   }
 
   return (
+    <ScrollReveal>
     <section
       id="contact-channels"
       className="mt-section flex scroll-mt-8 flex-col gap-6"
     >
-      <h2 className="font-display text-heading text-ink">
+      <h2 data-reveal="title" className="font-display text-heading text-ink">
         Як зі мною зв&apos;язатися
       </h2>
-      <div className="flex flex-col gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-8">
+      <div data-reveal="text" className="flex flex-col gap-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
           <p className="self-start font-sans text-body lg:self-auto">
             <TextLink href={`mailto:${EMAIL}`} standalone>
@@ -99,5 +101,6 @@ export function ContactChannels() {
         {state === "copied" && "Скопійовано"}
       </p>
     </section>
+    </ScrollReveal>
   );
 }

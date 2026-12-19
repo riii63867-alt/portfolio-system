@@ -103,3 +103,67 @@
     background-color: var(--color-canvas);
   }
 }
+
+/*
+  Intro reveal (IntroReveal): until the component sets data-ready, marked
+  elements stay hidden, so the first screen does not flash before the animation.
+  Fallbacks: no motion preference, no JavaScript (see the site layout) and a
+  2 s timer in case the script never starts.
+*/
+[data-intro-root]:not([data-ready]) [data-intro] {
+  opacity: 0;
+  animation: intro-fallback 0s 2s forwards;
+}
+
+[data-intro-root]:not([data-ready]) [data-intro="photo"] {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+  animation-name: intro-fallback-photo;
+}
+
+@keyframes intro-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-fallback-photo {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-intro-root]:not([data-ready]) [data-intro],
+  [data-intro-root]:not([data-ready]) [data-intro="photo"] {
+    opacity: 1;
+    clip-path: none;
+    animation: none;
+  }
+}
+
+/*
+  Scroll reveal (ScrollReveal): same idea as the intro. Marked elements stay
+  hidden until the component has set their start state, then GSAP shows them as
+  they scroll into view. Fallbacks: no motion preference, no JavaScript and a
+  4 s timer in case the script never starts.
+*/
+[data-reveal-root]:not([data-ready]) [data-reveal] {
+  opacity: 0;
+  animation: intro-fallback 0s 4s forwards;
+}
+
+[data-reveal-root]:not([data-ready]) [data-reveal="photo"] {
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+  animation-name: intro-fallback-photo;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal-root]:not([data-ready]) [data-reveal],
+  [data-reveal-root]:not([data-ready]) [data-reveal="photo"] {
+    opacity: 1;
+    clip-path: none;
+    animation: none;
+  }
+}

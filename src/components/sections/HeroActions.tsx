@@ -30,7 +30,7 @@ const secondaryHover =
 /** Дві кнопки героя: перша веде до контактів, друга до робіт. */
 export function HeroActions() {
   return (
-    <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
+    <div data-intro="actions" className="flex flex-col gap-4 md:flex-row md:flex-wrap">
       <Button
         className={`mx-2 md:mx-0 ${motion} ${primaryHover}`}
         onClick={() => jumpTo("#contacts")}

@@ -1,5 +1,7 @@
 import placeholder from "@/assets/work-cover-placeholder.svg";
 import { WorkCard } from "@/components/WorkCard";
+import { IntroReveal } from "@/components/sections/IntroReveal";
+import { ScrollReveal } from "@/components/sections/ScrollReveal";
 import { pageMetadata } from "@/lib/seo";
 import { getWorks } from "@/lib/work";
 
@@ -14,12 +16,14 @@ export default async function WorkPage() {
   const works = await getWorks();
 
   return (
+    <IntroReveal>
     <section className="pt-8">
-      <h1 className="font-display text-heading text-ink">Роботи</h1>
+      <ScrollReveal>
+      <h1 data-intro="title" className="font-display text-heading text-ink">Роботи</h1>
       {works.length > 0 ? (
         <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {works.map((work) => (
-            <li key={work.slug}>
+            <li key={work.slug} data-reveal="item">
               <WorkCard
                 title={work.title}
                 description={work.description}
@@ -35,8 +39,10 @@ export default async function WorkPage() {
           ))}
         </ul>
       ) : (
-        <p className="mt-6 text-body text-ink-muted">Кейси скоро з&apos;являться.</p>
+        <p data-reveal="text" className="mt-6 text-body text-ink-muted">Кейси скоро з&apos;являться.</p>
       )}
+      </ScrollReveal>
     </section>
+    </IntroReveal>
   );
 }
