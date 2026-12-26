@@ -72,6 +72,7 @@
   /* Page layout only, not for components. */
   --container-page: 1280px; /* content width of a page */
   --spacing-section: 120px; /* gap between large page sections */
+  --spacing-cover: 60svh; /* max height of the case page cover */
 }
 
 /*

@@ -54,15 +54,17 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
     <IntroReveal>
     <article className="flex flex-col gap-6 pt-8">
       {work.cover ? (
-        <div data-intro="photo" data-parallax className="relative aspect-cover w-full overflow-hidden rounded-card border border-line">
+        // Обгортка за розміром картинки: уся обкладинка без обрізання, тому без паралакса.
+        <div data-intro="photo" className="w-fit max-w-full self-start overflow-hidden rounded-card border border-line">
           <Image
             src={work.cover}
             alt={work.coverAlt}
-            fill
+            width={2880}
+            height={1512}
             preload
             unoptimized={work.cover.startsWith("/preview/")}
             sizes="100vw"
-            className="object-cover"
+            className="h-auto max-h-cover w-auto max-w-full"
           />
         </div>
       ) : null}
