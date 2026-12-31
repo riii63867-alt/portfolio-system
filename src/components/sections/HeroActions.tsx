@@ -15,7 +15,7 @@ export function HeroActions() {
         className="mx-2 md:mx-0"
         onClick={() => jumpTo("#contacts")}
       >
-        Написати мені
+        Обговорити проєкт
       </Button>
       <Button
         variant="secondary"
