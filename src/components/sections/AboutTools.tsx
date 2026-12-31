@@ -16,9 +16,9 @@ export function AboutTools() {
         <h2 data-reveal="title" className="font-display text-heading text-ink">
           Інструменти
         </h2>
-        <ul className="mt-6 grid gap-6 lg:grid-cols-2">
+        <ul className="mt-6 grid gap-4 lg:grid-cols-2">
           {tools.map((tool) => (
-            <li key={tool} data-reveal="item" className="max-w-text font-sans text-body text-ink">
+            <li key={tool} data-reveal="item" className="rounded-card border border-accent-alt/50 bg-surface p-4 font-sans text-body text-ink shadow-glow shadow-accent-alt/20 lg:last:odd:col-span-2">
               {tool}
             </li>
           ))}
