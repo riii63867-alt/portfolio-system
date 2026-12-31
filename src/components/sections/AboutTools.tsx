@@ -18,7 +18,7 @@ export function AboutTools() {
         </h2>
         <ul className="mt-6 grid gap-4 lg:grid-cols-2">
           {tools.map((tool) => (
-            <li key={tool} data-reveal="item" className="rounded-card border border-accent-alt/50 bg-surface p-4 font-sans text-body text-ink lg:last:odd:col-span-2">
+            <li key={tool} data-reveal="item" className="rounded-card transition-state border border-accent-alt/50 bg-surface p-4 font-sans text-body text-ink hover:border-accent-alt hover:neon-glow lg:last:odd:col-span-2">
               {tool}
             </li>
           ))}
