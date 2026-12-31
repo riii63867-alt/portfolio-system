@@ -15,7 +15,7 @@ export function Hero() {
         Від макета у Figma до готового сайту в інтернеті.
       </p>
       <p data-intro="text" className="max-w-text font-sans text-body text-ink">
-        Я Роман, UI/UX дизайнер із Харкова. Розкажіть про свою задачу, і я запропоную рішення.
+        Я Роман, UI/UX дизайнер. Розкажіть про свою задачу, і я запропоную рішення.
       </p>
       <HeroActions />
     </section>
