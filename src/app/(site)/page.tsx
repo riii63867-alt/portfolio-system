@@ -6,9 +6,9 @@ import { Process } from "@/components/sections/Process";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Roman Andrushchenko — UI/UX дизайнер",
+  title: "Roman Andrushchenko — сайти для малого бізнесу",
   description:
-    "Проєктую вебсайти й мобільні застосунки у Figma, збираю й запускаю сайти з Claude Code.",
+    "Роблю односторінкові сайти для малого бізнесу: клієнт бачить послуги, ціни, адресу й може подзвонити.",
   path: "/",
 });
 
