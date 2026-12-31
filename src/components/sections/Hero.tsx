@@ -8,7 +8,7 @@ export function Hero() {
     <IntroReveal>
     <section id="hero" className="relative isolate flex flex-col gap-6 pt-8">
       <HeroCircuit />
-      <h1 data-intro="title" className="font-display text-heading text-ink">
+      <h1 data-intro="title" className="max-w-text font-display text-heading text-ink">
         Роблю односторінкові сайти для малого бізнесу
       </h1>
       <p data-intro="text" className="max-w-text font-display text-lead text-ink/80 md:text-ink-muted">
