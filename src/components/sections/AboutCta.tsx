@@ -15,7 +15,7 @@ export function AboutCta() {
       className="mt-section flex scroll-mt-8 flex-col items-start gap-6"
     >
       <h2 data-reveal="title" className="font-display text-heading text-ink">
-        Є задача для дизайнера? Напишіть мені
+        Потрібен сайт для вашої справи? Напишіть мені
       </h2>
       <div data-reveal="text" className="flex w-full flex-col md:w-auto md:flex-row">
         <Button className="mx-2 md:mx-0" onClick={() => router.push("/contact")}>Написати мені</Button>

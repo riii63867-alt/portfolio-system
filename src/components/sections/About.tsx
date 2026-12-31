@@ -8,8 +8,8 @@ export function About() {
     <section id="about" className="mt-section scroll-mt-8">
       <h2 data-reveal="title" className="font-display text-heading text-ink">Про мене</h2>
       <p data-reveal="text" className="mt-6 max-w-text font-sans text-body text-ink">
-        Я UI/UX-дизайнер із Харкова з технічним бекграундом. Проєктую
-        інтерфейси у Figma, збираю й запускаю сайти з Claude Code.
+        Я дизайнер сайтів із Харкова, раніше працював із технікою. Малюю, як
+        виглядатиме ваш сайт, а потім збираю його й запускаю в інтернеті.
       </p>
       <p data-reveal="text" className="mt-4 font-sans text-body">
         <TextLink href="/about" standalone>

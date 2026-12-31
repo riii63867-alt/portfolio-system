@@ -8,7 +8,7 @@ import { getWorks } from "@/lib/work";
 export const metadata = pageMetadata({
   title: "Роботи — Roman Andrushchenko",
   description:
-    "Кейси UI/UX-дизайнера Roman Andrushchenko: вебсайти й мобільні застосунки.",
+    "Роботи дизайнера Roman Andrushchenko: сайти для кав'ярні й магазину та моє портфоліо.",
   path: "/work",
 });
 
@@ -39,7 +39,7 @@ export default async function WorkPage() {
           ))}
         </ul>
       ) : (
-        <p data-reveal="text" className="mt-6 text-body text-ink-muted">Кейси скоро з&apos;являться.</p>
+        <p data-reveal="text" className="mt-6 text-body text-ink-muted">Роботи скоро з&apos;являться.</p>
       )}
       </ScrollReveal>
     </section>

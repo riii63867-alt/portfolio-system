@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Про мене — Roman Andrushchenko",
   description:
-    "UI/UX-дизайнер із Харкова: досвід, навички й те, як зі мною працювати.",
+    "Дизайнер сайтів із Харкова: досвід, навички й те, як зі мною працювати.",
   path: "/about",
 });
 
