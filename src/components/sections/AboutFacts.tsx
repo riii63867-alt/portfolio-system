@@ -17,7 +17,7 @@ export function AboutFacts() {
       </h2>
       <ul className="mt-6 grid gap-4 lg:grid-cols-2">
         {facts.map((fact) => (
-          <li key={fact} data-reveal="item" className="rounded-card transition-state border border-accent-alt/50 bg-surface p-4 font-sans text-body text-ink hover:border-accent-alt hover:neon-glow">
+          <li key={fact} data-reveal="item" className="rounded-card border border-accent-alt/50 bg-surface p-4 font-sans text-body text-ink shadow-glow shadow-accent-alt/20">
             {fact}
           </li>
         ))}
