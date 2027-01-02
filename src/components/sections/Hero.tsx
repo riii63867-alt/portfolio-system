@@ -9,10 +9,10 @@ export function Hero() {
     <section id="hero" className="relative isolate flex flex-col gap-6 pt-8">
       <HeroCircuit />
       <h1 data-intro="title" className="max-w-text font-display text-heading text-ink">
-        Роблю односторінкові сайти для малого бізнесу
+        Допоможу бізнесу й майстрам отримувати замовлення через сайт
       </h1>
       <p data-intro="text" className="max-w-text font-display text-lead text-ink/80 md:text-ink-muted">
-        Клієнт одразу побачить ваші послуги, ціни, адресу й зможе подзвонити.
+        Роблю односторінкові сайти, де видно, що ви пропонуєте, скільки це коштує і як замовити.
       </p>
       <p data-intro="text" className="max-w-text font-sans text-body text-ink">
         Я Роман, дизайнер сайтів. Автосервіс, кафе чи майстерня:
