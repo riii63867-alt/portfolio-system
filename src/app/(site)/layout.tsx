@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-system-phi.vercel.app"),
   title: "Roman Andrushchenko — сайти для малого бізнесу",
   description:
-    "Роблю односторінкові сайти для малого бізнесу: клієнт бачить послуги, ціни, адресу й може подзвонити.",
+    "Допоможу бізнесу й майстрам отримувати замовлення через сайт. Роблю односторінкові сайти, де видно, що ви пропонуєте, скільки це коштує і як замовити.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
